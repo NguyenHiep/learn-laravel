@@ -68,7 +68,14 @@ services:
     volumes:
       - .:/var/www/html
       - node_modules:/var/www/html/node_modules
-    command: ["npm", "run", "development"]
+    environment:
+      VITE_DEV_SERVER_HOST: 0.0.0.0
+      VITE_DEV_SERVER_PORT: ${VITE_PORT:-5173}
+      VITE_HMR_HOST: localhost
+    ports:
+      - "127.0.0.1:${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+    # exec lets Vite receive SIGTERM and remove public/hot when the service stops.
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && exec node_modules/.bin/vite"]
     networks: [frontend]
   queue:
     build:

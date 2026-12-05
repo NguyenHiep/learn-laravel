@@ -67,7 +67,7 @@
                                         <a :href="product.url" class="title">@{{ product.name}}</a>
                                     </td>
                                     <td class="price">
-                                        <span class="product-price">@{{ product.actual_price | formatPrice }}</span>
+                                        <span class="product-price">@{{ formatPrice(product.actual_price) }}</span>
                                     </td>
                                     <td class="number">
                                         <div class="qualitys">
@@ -77,7 +77,7 @@
                                         </div>
                                     </td>
                                     <td class="subtotal">
-                                        <span class="finalPrice">@{{ product.item_cart_sum | formatPrice }}</span>
+                                        <span class="finalPrice">@{{ formatPrice(product.item_cart_sum) }}</span>
                                     </td>
                                 </tr>
                             </table>
@@ -86,11 +86,11 @@
                             <div class="row end">
                                 <div class="col-md-5 sub-total final-price">
                                     <span class="item-amount">
-                                        Thành tiền <span class="price">@{{ totalPrice | formatPrice }}</span>
+                                        Thành tiền <span class="price">@{{ formatPrice(totalPrice) }}</span>
                                     </span>
                                     <div class="final-total total wtotal">
                                         <span class="desc">Tổng cộng</span>
-                                        <span id="total-amount" class="price">@{{ totalPrice | formatPrice }}</span>
+                                        <span id="total-amount" class="price">@{{ formatPrice(totalPrice) }}</span>
                                     </div>
                                 </div>
                                 {{--<div class="col-md-7">
@@ -118,15 +118,14 @@
     </div>
 @endsection
 @section('page-vue')
-    <script>
+    <script type="module">
       const MAX_NUMBER = 10
       const MIN_NUMBER = 1
 
-      var vm = new Vue({
-        el: '#wrapper',
-        data: {
+      StorefrontApp.mount({
+        data: () => ({
           quantity: 1,
-        },
+        }),
         created () {
           this.getListItemCart()
         },

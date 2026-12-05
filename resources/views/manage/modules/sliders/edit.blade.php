@@ -155,10 +155,10 @@
 @section('scripts')
   @parent
   <!-- BEGIN PAGE LEVEL SCRIPTS -->
-  <script src=" {{ asset('/manages/assets/global/plugins/select2/js/select2.full.min.js') }}"
+  <script defer src=" {{ asset('/manages/assets/global/plugins/select2/js/select2.full.min.js') }}"
           type="text/javascript"></script>
 
-  <script src="{{ asset('/manages/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}"
+  <script defer src="{{ asset('/manages/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}"
           type="text/javascript"></script>
   <!-- END PAGE LEVEL SCRIPTS -->
 @stop

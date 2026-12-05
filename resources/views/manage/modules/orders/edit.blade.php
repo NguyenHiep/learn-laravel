@@ -284,6 +284,6 @@
 @stop
 @section('scripts')
   @parent
-  <script src="{{ asset('/manages/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script>
-  <script src="{{  asset('/manages/assets/pages/scripts/ecommerce-orders.js') }}" type="text/javascript"></script>
+  <script defer src="{{ asset('/manages/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script>
+  <script defer src="{{  asset('/manages/assets/pages/scripts/ecommerce-orders.js') }}" type="text/javascript"></script>
 @stop

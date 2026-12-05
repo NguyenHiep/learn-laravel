@@ -12,7 +12,7 @@
     <meta content="Administrantor area" name="description" />
     <meta content="nguyenhiep" name="author" />
     <link href="//fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css"/>
-    <link href="/assets/manage/css/login.css" rel="stylesheet" type="text/css" />
+    @vite(['resources/sass/admin-login.scss', 'resources/js/admin-login.js'])
 </head>
 <!-- END HEAD -->
 
@@ -56,7 +56,6 @@
 
 </div>
 <div class="copyright">  Copyright © <?php echo date('Y')?> by <a href="https://minhhiep.info" target="_blank">minhhiep.info</a></div>
-<script src="/assets/manage/js/login.js"></script>
 </body>
 
 </html>

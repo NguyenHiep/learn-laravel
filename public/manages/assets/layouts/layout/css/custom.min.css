@@ -337,13 +337,13 @@ table.dataTable thead .sorting_desc {
 }
 /* Fix toggle menu sidebar */
 .navbar .menu-toggler {
-    background-image: url(../../manage/img/sidebar_toggler_icon_darkblue.png);
+    background-image: url(../../../img/sidebar_toggler_icon_darkblue.png);
 }
 
 /* Change image loading datatable */
 .dataTables_wrapper .dataTables_processing {
     background: none !important;
-    background-image: url(../../manage/img/ajax-loading.gif) !important;
+    background-image: url(../../../img/ajax-loading.gif) !important;
     background-repeat: no-repeat !important;
     height: 50px !important;
     width: 50px !important;

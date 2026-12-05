@@ -75,7 +75,7 @@
     </div>
 </div>
 @push('scripts')
-<script>
+<script type="module">
   (function ($) {
     $(document).ready(function () {
       jQuery('.btn-review-popup').on('click', function (e) {

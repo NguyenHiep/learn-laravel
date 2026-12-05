@@ -49,6 +49,7 @@ class ProvinceRepositoryEloquent extends BaseRepository implements ProvinceRepos
             })->select(['p.id', 'p.code', 'pt.name'])
             ->where('p.location_id', $locationId)
             ->where('p.is_active', self::STATUS_ACTIVE)
+            ->orderBy('pt.name')
             ->get();
     }
 }

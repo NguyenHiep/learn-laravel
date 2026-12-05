@@ -130,5 +130,5 @@
 </div>
 <div id="back-top"><i class="icon icon-chevron-up"></i></div>
 <div id="loading" v-show="loading">
-  <img src="{{ asset('assets/img/loading.gif') }}">
+  <img src="{{ asset('theme-phiten/assets/img/loading.gif') }}">
 </div>

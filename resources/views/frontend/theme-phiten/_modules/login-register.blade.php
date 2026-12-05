@@ -200,7 +200,7 @@
     </div>
 </div>
 @push('scripts')
-    <script>
+    <script type="module">
       (function ($) {
         $(document).ready(function () {
           $('.show-hide-password').click(function () {

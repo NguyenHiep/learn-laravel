@@ -1,0 +1,235 @@
+[     822ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/:1
+[    1070ms] ReferenceError: o is not defined
+    at public/theme-phiten/assets/js/script.js:18:30
+    at HTMLCollection.forEach (<anonymous>)
+    at check (public/theme-phiten/assets/js/script.js:14:30)
+[    1996ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham:1
+[    2206ms] ReferenceError: o is not defined
+    at public/theme-phiten/assets/js/script.js:18:30
+    at HTMLCollection.forEach (<anonymous>)
+    at check (public/theme-phiten/assets/js/script.js:14:30)
+[    3133ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[    3573ms] ReferenceError: o is not defined
+    at public/theme-phiten/assets/js/script.js:18:30
+    at HTMLCollection.forEach (<anonymous>)
+    at check (public/theme-phiten/assets/js/script.js:14:30)
+[    4461ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/tin-tuc:1
+[    4721ms] ReferenceError: o is not defined
+    at public/theme-phiten/assets/js/script.js:18:30
+    at HTMLCollection.forEach (<anonymous>)
+    at check (public/theme-phiten/assets/js/script.js:14:30)
+[    5634ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/gio-hang:1
+[    5858ms] ReferenceError: o is not defined
+    at public/theme-phiten/assets/js/script.js:18:30
+    at HTMLCollection.forEach (<anonymous>)
+    at check (public/theme-phiten/assets/js/script.js:14:30)
+[   80480ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/:1
+[   81501ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham:1
+[   82985ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/chuyen-muc/thoi-trang-nam:1
+[   84047ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[   85326ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/tin-tuc:1
+[   86432ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/tin-tuc/luat-internet-moi-cua-nga-vua-duoc-ban-hanh-nham-muc-dich-gi:1
+[   87442ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/gio-hang:1
+[   88464ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/lien-he:1
+[   89886ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[   93364ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/chuyen-muc/thoi-trang-nam:1
+[   94421ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/:1
+[  110815ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  112123ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  112123ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  158321ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  159610ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  159611ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  192587ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/Ao-the-thao-adidas-adi-019:1
+[  194117ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/gio-hang:1
+[  194529ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/thong-tin-giao-hang:1
+[  196341ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  196363ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:7753
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:269
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:285
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:7798
+[  196375ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  196551ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  196551ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:7753
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:269
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:285
+    at http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:7798
+[  196538ms] [WARNING] jQuery.Deferred exception: r.getClientRects is not a function TypeError: r.getClientRects is not a function
+    at C.fn.init.offset (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:12031)
+    at t.refresh (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:2072)
+    at t.<anonymous> (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:6130)
+    at C.each (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:1:3615)
+    at refresh (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:6100)
+    at n.<computed> [as waypoints] (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:7638)
+    at C.fn.init.init (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:4817)
+    at n.fn.<computed> [as waypoint] (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:5712)
+    at HTMLSpanElement.<anonymous> (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.counterup.min.js:9:862)
+    at C.each (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:1:3566) undefined @ http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:1
+[  196551ms] TypeError: r.getClientRects is not a function
+    at C.fn.init.offset (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:12031)
+    at t.refresh (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:2072)
+    at t.<anonymous> (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:6130)
+    at C.each (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:1:3615)
+    at refresh (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:6100)
+    at n.<computed> [as waypoints] (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:7638)
+    at C.fn.init.init (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:4817)
+    at n.fn.<computed> [as waypoint] (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.waypoints.min.js:8:5712)
+    at HTMLSpanElement.<anonymous> (http://localhost:8080/manages/assets/global/plugins/counterup/jquery.counterup.min.js:9:862)
+    at C.each (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:1:3566)
+[  196583ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  197884ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  197907ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  197940ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  199269ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  199280ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  199340ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  199347ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  199360ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  199361ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  199363ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  199363ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  200618ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/posts:1
+[  200652ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/posts:1
+[  202195ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  202211ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  202255ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  203487ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  203546ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  203546ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  203577ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  203591ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  204907ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/settings:1
+[  204939ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/settings:1
+[  206504ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  206535ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  206548ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  207826ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  207839ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  207865ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  207876ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  207881ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  209173ms] TypeError: e.indexOf is not a function
+    at C.fn.load (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:10953)
+    at public/manages/assets/js/layouts.js:1:11
+    at d (http://localhost:8080/build/assets/run-classic-script-DWO2NpD8.js:4:15732)
+    at http://localhost:8080/build/assets/admin-BwXM4k1A.js:6:83
+[  209214ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  209220ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  209220ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  209224ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  209225ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  209226ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  209226ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  267754ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  267844ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  269168ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  269191ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  270526ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  270546ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  270551ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  270555ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  270555ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  270556ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  270556ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  271798ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/posts:1
+[  271866ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/posts:1
+[  273355ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  273383ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  274667ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  274687ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  274691ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  274712ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  276020ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  276051ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  277365ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/sidebar_toggler_icon_darkblue.png:1
+[  277386ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  277403ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  277409ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/img/ajax-loading.gif:1
+[  330866ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  330874ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  330874ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  330880ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  330881ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  330881ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  330882ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  332531ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  332536ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  332540ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  332541ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  332542ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  332542ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  334184ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  334200ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  337465ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  337477ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin @ http://www.placehold.it/200x150/EFEFEF/AAAAAA&text=no+image:1
+[  340679ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/users:1
+[  340834ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/users:1
+[  342532ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/settings:1
+[  342564ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/settings:1
+[  363617ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/posts:1
+[  363663ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/posts:1
+[  365455ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/manage/posts/create:1
+[  365497ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/manage/posts/create:1
+[  367732ms] [LOG] Current working_dir : /1 @ http://localhost:8080/manage/filemanager?type=Images:1208
+[  385008ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  387665ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  390324ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  390331ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  390336ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  390337ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  390338ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  390338ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8080/manages/assets/global/plugins/tinymce/js/tinymce/tinymce.min.js:2
+[  575908ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/:1
+[  607287ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:1078
+[  687557ms] [ERROR] WebSocket connection to 'ws://localhost:5173/?token=3TjWSDd0FFZ-' failed: Connection closed before receiving a handshake response @ http://localhost:5173/@vite/client:947
+[  688040ms] [ERROR] WebSocket connection to 'ws://localhost:5173/?token=3TjWSDd0FFZ-' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/@vite/client:957
+[  688041ms] [ERROR] [vite] failed to connect to websocket.
+your current setup:
+  (browser) localhost:5173/ <--[HTTP]--> localhost:5173/ (server)
+  (browser) localhost:5173/ <--[WebSocket (failing)]--> localhost:5173/ (server)
+Check out your Vite / network configuration and https://vite.dev/config/server-options.html#server-hmr . @ http://localhost:5173/@vite/client:967
+[ 1178779ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham:1
+[ 1179171ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/ao-the-thao-adidas-adi-059:1
+[ 1182704ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/checkout:1
+[ 1182905ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/checkout:1
+[ 1200365ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham:1
+[ 1200869ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/san-pham/ao-the-thao-adidas-adi-059:1
+[ 1202072ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/gio-hang:1
+[ 1202722ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/thong-tin-giao-hang:1
+[ 1414327ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8080/thong-tin-giao-hang:1

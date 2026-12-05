@@ -44,7 +44,7 @@
 
             <div class="item form-group">
                 <validation-provider rules="required" v-slot="{ errors }">
-                    <select @change="changeState(billing.state)" name="Tỉnh" v-model="billing.state" class="custom-select-black select select-state" :class="errors[0] ? 'has_error' : ''" placeholder="Tỉnh*">
+                    <select @change="changeState(billing.state)" name="Tỉnh/Thành phố" v-model="billing.state" class="custom-select-black select select-state" :class="errors[0] ? 'has_error' : ''" placeholder="Tỉnh/Thành phố*">
                         <option value="">Xin hãy lựa chọn</option>
                         <option v-for="(location, index) in locations" :key="index" :value="location.code">@{{ location.name }}</option>
                     </select>
@@ -54,8 +54,8 @@
 
             <div class="item form-group">
                 <validation-provider rules="required" v-slot="{ errors }">
-                    <select v-model="billing.city" name="Quận/huyện" :class="errors[0] ? 'has_error' : ''" class="custom-select-black select">
-                        <option value="">Quận/huyện</option>
+                    <select v-model="billing.city" name="Phường/Xã" :class="errors[0] ? 'has_error' : ''" class="custom-select-black select">
+                        <option value="">Phường/Xã</option>
                         <option v-for="(province, index) in provinces" :key="index" :value="province.code">@{{ province.name }}</option>
                     </select>
                     <span class="error" v-if="errors[0]">@{{ errors[0] }}</span>

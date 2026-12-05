@@ -27,7 +27,7 @@
 @endsection
 @section('scripts')
     @parent
-    <script src="{{asset('/manages/assets/global/plugins/datatables/datatables.min.js')}}"></script>
-    <script src="{{asset('/manages/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"></script>
-    <script src="{{asset('/manages/assets/js/datatable.js')}}"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/datatables/datatables.min.js')}}"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"></script>
+    <script defer src="{{asset('/manages/assets/js/datatable.js')}}"></script>
 @endsection

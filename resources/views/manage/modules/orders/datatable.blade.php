@@ -177,15 +177,15 @@
 @section('scripts')
   @parent
   <!-- BEGIN PAGE LEVEL PLUGINS -->
-  <script src="{{ asset('/manages/assets/global/scripts/datatable.js')}}" type="text/javascript"></script>
-  <script src="{{ asset('/manages/assets/global/plugins/datatables/datatables.min.js')}}"
+  <script defer src="{{ asset('/manages/assets/global/scripts/datatable.js')}}" type="text/javascript"></script>
+  <script defer src="{{ asset('/manages/assets/global/plugins/datatables/datatables.min.js')}}"
           type="text/javascript"></script>
-  <script src="{{ asset('/manages/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"
+  <script defer src="{{ asset('/manages/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"
           type="text/javascript"></script>
-  <script src="{{ asset('/manages/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}"
+  <script defer src="{{ asset('/manages/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}"
           type="text/javascript"></script>
-  {{--<script src="{{ asset('/manages/assets/pages/scripts/ecommerce-orders.js')}}" type="text/javascript"></script>--}}
-  <script>
+  {{--<script defer src="{{ asset('/manages/assets/pages/scripts/ecommerce-orders.js')}}" type="text/javascript"></script>--}}
+  <script type="module">
 		var EcommerceOrders = function () {
 
 			var initPickers = function () {
