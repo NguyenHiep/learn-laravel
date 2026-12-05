@@ -20,6 +20,12 @@ return [
 
     'driver' => env('SESSION_DRIVER', 'file'),
 
+    // Serialize AJAX, CAPTCHA and page requests so they cannot overwrite newer cart data.
+    'block' => true,
+    'block_store' => env('SESSION_BLOCK_STORE'),
+    'block_lock_seconds' => 60,
+    'block_wait_seconds' => 60,
+
     /*
     |--------------------------------------------------------------------------
     | Session Lifetime

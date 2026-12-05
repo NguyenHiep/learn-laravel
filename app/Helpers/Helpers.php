@@ -5,6 +5,13 @@ use GuzzleHttp\Exception\GuzzleException;
 
 define("VERSION", "1.0.1");
 
+if (!function_exists('html_textarea')) {
+    function html_textarea($name, $value = null): \Spatie\Html\Elements\Textarea
+    {
+        return html()->textarea($name, $value)->value(e(html()->value($name, $value)));
+    }
+}
+
 /**
  * Converts a string of a key to a input name.
  *

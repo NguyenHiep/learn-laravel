@@ -1,3 +1,5 @@
 *
 !public/
+!public/fixtures/
+!public/fixtures/*.svg
 !.gitignore

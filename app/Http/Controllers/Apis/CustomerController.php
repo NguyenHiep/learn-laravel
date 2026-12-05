@@ -40,7 +40,7 @@ class CustomerController extends FrontendController
             $inputs['password'] = bcrypt($password);
             DB::beginTransaction();
             if (isset($inputs['captcha'])) {
-                $inputs = array_except($inputs, 'captcha');
+                $inputs = \Illuminate\Support\Arr::except($inputs, 'captcha');
             }
             $customerResult = $this->customerRepository->createCustomer($inputs);
             DB::commit();

@@ -10,7 +10,10 @@ class BackendController extends Controller
 
     public function __construct()
     {
-        $this->setMedias();
+        $this->middleware(function ($request, $next) {
+            $this->setMedias();
+            return $next($request);
+        });
     }
 
     private function setMedias()

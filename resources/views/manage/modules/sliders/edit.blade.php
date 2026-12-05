@@ -19,7 +19,7 @@
 
       <div class="row">
         <div class="col-md-12">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\SlidersController@update',$record->id], 'files' => true, 'class' => 'form-horizontal']) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\SlidersController@update',$record->id]))->acceptsFiles()->attributes(['class' => 'form-horizontal'])->open() !!}
         <!-- BEGIN VALIDATION STATES-->
           <div class="portlet light portlet-fit portlet-form bordered">
             <div class="portlet-title">
@@ -55,7 +55,7 @@
                             <span class="btn default btn-file">
                               <span class="fileinput-new"> Chọn hình ảnh </span>
                               <span class="fileinput-exists"> Ảnh khác </span>
-                              {{ Form::file($key) }}</span>
+                              {{ html()->file($key) }}</span>
 
                             <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> Gỡ bỏ </a>
                           </div>
@@ -70,7 +70,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, old($key, $record->{$key}), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.sliders.'.$key.'_placeholder')]) !!}
+                        {!! html()->text($key, old($key, $record->{$key}))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.sliders.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -78,7 +78,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="col-md-3 control-label">{{__('common.sliders.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::textarea($key,  old($key, $record->{$key}), ['class' => 'form-control', 'rows' => '2', 'placeholder' => __('common.sliders.'.$key.'_placeholder') ]) !!}
+                        {!! html_textarea($key, old($key, $record->{$key}))->attributes(['class' => 'form-control', 'rows' => '2', 'placeholder' => __('common.sliders.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -88,7 +88,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, old($key, $record->{$key}), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.sliders.'.$key.'_placeholder')]) !!}
+                        {!! html()->text($key, old($key, $record->{$key}))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.sliders.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -99,7 +99,7 @@
                       </label>
                       <div class="col-md-9">
                         @if(!empty(__('selector.target')))
-                          {!! Form::select($key, __('selector.target'), old($key, $record->{$key}),['class' => 'form-control select2me']) !!}
+                          {!! html()->select($key, __('selector.target'), old($key, $record->{$key}))->attributes(['class' => 'form-control select2me']) !!}
                         @endif
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
@@ -113,7 +113,7 @@
                         <div class="radio-list">
                           @if(!empty(__('selector.status')))
                             @foreach(__('selector.status') as $k =>$val)
-                              <label> {!! Form::radio($key, $k, true) !!}  {{ $val }} </label>
+                              <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @endforeach
                           @endif
                           @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
@@ -134,7 +134,7 @@
             </div>
             <!-- END VALIDATION STATES-->
           </div>
-          {!! Form::close() !!}
+          {!! html()->closeModelForm() !!}
         </div>
       </div>
     </div>

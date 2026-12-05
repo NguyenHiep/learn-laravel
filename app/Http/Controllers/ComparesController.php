@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Model\Products;
-use DB;
 use Illuminate\Http\Request;
 use Redirect;
 use Session;
@@ -25,7 +24,7 @@ class ComparesController extends FrontendController
     public function index()
     {
         if (Session::has(self::SES_ITEMS_COMPARE)) {
-            $data['products'] = DB::table('products')
+            $data['products'] = Products::withTrashed()
                 ->whereIn('id', Session::get(self::SES_ITEMS_COMPARE))
                 ->get();
             return view('frontend.theme-ecommerce.products.compare', $data);

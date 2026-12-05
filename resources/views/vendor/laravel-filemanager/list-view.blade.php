@@ -13,7 +13,7 @@
       <td>
         <i class="fa {{ $item->icon }}"></i>
         <a class="{{ $item->is_file ? 'file' : 'folder'}}-item clickable" data-id="{{ $item->is_file ? $item->url : $item->path }}" title="{{$item->name}}">
-          {{ str_limit($item->name, $limit = 40, $end = '...') }}
+          {{ Str::limit($item->name, 40, '...') }}
         </a>
       </td>
       <td>{{ $item->size }}</td>
@@ -67,7 +67,7 @@
             <div class="media-heading">
               <p>
                 <a class="{{ $item->is_file ? 'file' : 'folder'}}-item clickable" data-id="{{ $item->is_file ? $item->url : $item->path }}">
-                  {{ str_limit($item->name, $limit = 20, $end = '...') }}
+                  {{ Str::limit($item->name, 20, '...') }}
                 </a>
                 &nbsp;&nbsp;
                 {{-- <a href="javascript:rename('{{ $item->name }}')">

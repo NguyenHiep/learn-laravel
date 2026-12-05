@@ -101,7 +101,7 @@ class RolesController extends Controller
             $inputs['guard_name'] = $this->repository->guard_name;
             DB::beginTransaction();
             $role = $this->repository->create($inputs);
-            $role->syncPermissions($request->input('permission'));
+            $role->syncPermissions(array_map('intval', $inputs['permission']));
             DB::commit();
             return redirect()->route('manage.roles.index')->with([
                 'message' => __('system.message.create'),
@@ -162,7 +162,7 @@ class RolesController extends Controller
             $this->validator->with($inputs)->passesOrFail(RoleValidator::RULE_UPDATE);
             DB::beginTransaction();
             $role = $this->repository->update($inputs, $id);
-            $role->syncPermissions($request->input('permission'));
+            $role->syncPermissions(array_map('intval', $inputs['permission']));
             DB::commit();
             return redirect()->route('manage.roles.index')->with([
                 'message' => __('system.message.update'),

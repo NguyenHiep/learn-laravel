@@ -77,7 +77,7 @@
     @includeIf('frontend.theme-phiten.components.product.recent', ['settings' => $settings])
     @includeIf('frontend.theme-phiten._modules.review-product', ['settings' => $settings])
 @endsection
-@push('scripts')
+@section('page-vue')
     <script src='{{ asset('assets/js/owl.carousel.min.js') }}'></script>
     <script src='{{ asset('assets/js/imagesloaded.pkgd.min.js') }}'></script>
     <script src='{{ asset('assets/js/script_owl.js') }}'></script>
@@ -85,7 +85,7 @@
       const MAX_NUMBER = 10;
       const MIN_NUMBER = 1;
 
-      new Vue({
+      var vm = new Vue({
         el: '#wrapper',
         data: {
           quantity: 1,
@@ -132,4 +132,4 @@
         }
       })
     </script>
-@endpush
+@endsection

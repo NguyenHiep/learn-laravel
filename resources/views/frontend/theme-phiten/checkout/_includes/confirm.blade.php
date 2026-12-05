@@ -68,7 +68,7 @@
     </div> <!--End widget-->
 </div>
 
-<div class="paging-cart hidden-xs">
+<div class="paging-cart">
     <a class="prev prev-step" @click="redirectStepOrder(STEP_REGISTER)">
         <i class="icon-arrow-14"></i>Quay trở lại
     </a>

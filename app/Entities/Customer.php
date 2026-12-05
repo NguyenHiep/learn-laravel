@@ -6,6 +6,7 @@ use App\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
+use Laravel\Passport\Contracts\OAuthenticatable;
 use Prettus\Repository\Contracts\Transformable;
 use Prettus\Repository\Traits\TransformableTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -15,7 +16,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  *
  * @package namespace App\Entities;
  */
-class Customer extends Authenticatable implements Transformable
+class Customer extends Authenticatable implements Transformable, OAuthenticatable
 {
     use Notifiable, TransformableTrait, HasApiTokens, SoftDeletes;
 

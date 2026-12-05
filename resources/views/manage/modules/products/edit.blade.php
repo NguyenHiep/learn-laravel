@@ -16,7 +16,7 @@
       </div>
       <h3 class="page-title"> Cập nhật sản phẩm </h3>
       <div class="row">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\ProductsController@update', $record->id], 'files' => true, 'class' => 'form-horizontal form-row-seperated']) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\ProductsController@update', $record->id]))->acceptsFiles()->attributes(['class' => 'form-horizontal form-row-seperated'])->open() !!}
         <div class="col-md-9">
           <div class="portlet">
             <div class="portlet-title">
@@ -51,9 +51,9 @@
                   <div class="radio-list">
                     @foreach(__('selector.post_status') as $k => $val)
                       @if($k === config('define.STATUS_DISABLE'))
-                        <label class="radio-inline"> {!! Form::radio($key, $k, true) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @else
-                        <label class="radio-inline"> {!! Form::radio($key, $k) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @endif
                     @endforeach
                   </div>
@@ -101,7 +101,7 @@
                        echo (!empty($record->{$key})) ? '<span class="fileinput-new"> Thay đổi ảnh </span>' : '<span class="fileinput-new"> Chọn hình ảnh </span>';
                      @endphp
                     <span class="fileinput-exists"> Ảnh khác </span>
-                    {{ Form::file($key) }}
+                    {{ html()->file($key) }}
                   </span>
                       <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> Gỡ bỏ </a>
                     </div>
@@ -114,7 +114,7 @@
           </div>
 
         </div>
-        {!! Form::close() !!}
+        {!! html()->closeModelForm() !!}
       </div>
     </div>
     <!-- END CONTENT BODY -->

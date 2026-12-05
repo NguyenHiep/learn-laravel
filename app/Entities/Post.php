@@ -25,7 +25,6 @@ class Post extends BaseModel implements Transformable
     protected $fillable = [
         'post_title',
         'post_slug',
-        'post_author',
         'post_intro',
         'post_full',
         'posts_medias_id',
