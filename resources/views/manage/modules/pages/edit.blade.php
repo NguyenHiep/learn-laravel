@@ -45,7 +45,7 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! html()->textarea($key, old($key))->attributes([
+                  {!! html_textarea($key, old($key))->attributes([
                     'class' => 'tinymce_editor form-control',
                     'rows' => 9
                   ]) !!}
@@ -62,7 +62,7 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! html()->textarea($key, old($key))->attributes([
+                  {!! html_textarea($key, old($key))->attributes([
                     'class' => 'form-control',
                     'rows' => 3,
                     'placeholder' => __('common.pages.'.$key.'_placeholder')

@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Entities\User;
 use App\Model\Categories;
+use App\Support\HtmlContent;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -158,5 +159,53 @@ class MigrationTest extends TestCase
         $this->assertStringNotContainsString('error', $response->getContent());
         Storage::disk('public')->assertExists('photos/shares/migration-qa.png');
         Storage::disk('public')->assertExists('photos/shares/thumbs/migration-qa.png');
+    }
+
+    public function test_html_content_round_trips_across_models_and_editor(): void
+    {
+        config()->set('html_content.encoded', true);
+        $html = '<p title="A & B">Đẹp &amp; useful &#39;text&#39;</p>';
+        $product = \App\Entities\Product::findOrFail(1);
+        $product->description = $html;
+        $product->short_description = null;
+        $product->save();
+
+        $this->assertSame(HtmlContent::encode($html), DB::table('products')->where('id', 1)->value('description'));
+        $this->assertSame($html, \App\Model\Products::findOrFail(1)->description);
+        $this->assertNull(\App\Model\Products::findOrFail(1)->short_description);
+        $this->get('/san-pham/'.$product->slug)->assertOk()->assertSee($html, false);
+
+        $editor = $this->actingAs($this->administrator(), 'user')
+            ->get('/manage/products/1/edit')->assertOk();
+        $this->assertSame($html, (new Crawler($editor->getContent()))->filter('textarea[name="description"]')->text());
+    }
+
+    public function test_legacy_content_remains_unchanged_before_sql_migration(): void
+    {
+        $original = '<p>Already &amp; encoded & "new" content</p>';
+        DB::table('categories')->where('id', 1)->update(['description' => $original]);
+        config()->set('html_content.encoded', false);
+        $this->assertSame($original, Categories::findOrFail(1)->description);
+        $category = Categories::findOrFail(1);
+        $category->description = $original;
+        $category->save();
+        $this->assertSame($original, DB::table('categories')->where('id', 1)->value('description'));
+    }
+
+    public function test_product_review_query_decodes_content(): void
+    {
+        config()->set('html_content.encoded', true);
+        $customer = \App\Entities\Customer::create([
+            'first_name' => 'Review', 'last_name' => 'Tester', 'username' => 'html-review-tester',
+            'email' => 'html-review@example.test', 'password' => bcrypt('temporary-test-password'),
+            'phone' => '0000000000', 'gender' => 2, 'status' => 1,
+        ]);
+        $content = 'Size < 10 &amp; good';
+        \App\Entities\ProductComment::create([
+            'name' => 'Reviewer', 'content' => $content, 'rate' => 5, 'status' => 1,
+            'ip_user' => '127.0.0.1', 'product_id' => 1, 'customer_id' => $customer->id,
+        ]);
+        $comments = app(\App\Repositories\ProductCommentRepository::class)->getCommentByProduct(1);
+        $this->assertSame($content, $comments->first()->content);
     }
 }

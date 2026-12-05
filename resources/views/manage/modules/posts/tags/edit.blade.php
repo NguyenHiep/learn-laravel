@@ -48,7 +48,7 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.tags.'.$key.'')}}
                   </label>
-                  {!! html()->textarea($key, old($key, $record->{$key}))->attributes([
+                  {!! html_textarea($key, old($key, $record->{$key}))->attributes([
                   'class' => 'tinymce_editor form-control',
                   'rows' => 6
                   ]) !!}

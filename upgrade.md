@@ -17,6 +17,20 @@ Installation, the local QA account, SQL import, test commands and log inspection
 are documented in [README.md](README.md), replacing the previous `readme.md`
 instructions.
 
+### Optional HTML content encoding
+
+The application can encode free-form content and description fields on writes
+and decode them for display. The field map is in `app/Support/HtmlContent.php`;
+both model layers use the shared cast, and raw review queries decode explicitly.
+Admin textareas escape their values so HTML and existing entities survive edits.
+
+Existing data is not converted automatically. `HTML_CONTENT_ENCODED` remains
+`false` until `database/sql/encode_html_content_v1.sql` has been run once
+against the intended MySQL database. Follow the maintenance and backup steps in
+the README. The script widens mapped columns to `LONGTEXT`; its data updates
+are transactional but MySQL schema changes are not. Rollback requires a
+verified backup. Encoding preserves formatted HTML; it does not sanitize it.
+
 ### Changed files and reasons
 
 | Files | Implemented change |
@@ -495,7 +509,7 @@ docker compose up -d --wait db mailpit
 docker compose run --rm app composer install --no-interaction --prefer-dist
 # Initialize a local APP_KEY and use the selected fresh/imported DB procedure.
 docker compose run --rm app php artisan migrate --force
-docker compose run --rm app php artisan storage:link
+ln -s ../storage/app/public public/storage
 docker compose run --rm assets npm ci
 docker compose run --rm assets npm run production
 docker compose up -d --wait app web

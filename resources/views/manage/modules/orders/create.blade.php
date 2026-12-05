@@ -88,7 +88,7 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Ghi chú đơn hàng: </div>
                               <div class="col-md-7 value">
-                                {{  html()->textarea($key, old($key))->attributes([ 'cols'=> 30, 'rows' => 3,'class' => 'form-control', 'placeholder' => 'Ghi chú đơn hàng']) }}
+                                {{  html_textarea($key, old($key))->attributes([ 'cols'=> 30, 'rows' => 3,'class' => 'form-control', 'placeholder' => 'Ghi chú đơn hàng']) }}
                               </div>
                             </div>
                           </div>
@@ -127,7 +127,7 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ: </div>
                               <div class="col-md-7 value">
-                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html_textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
           
@@ -185,7 +185,7 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ: </div>
                               <div class="col-md-7 value">
-                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html_textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
           
@@ -231,14 +231,14 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ: </div>
                               <div class="col-md-7 value">
-                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html_textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.receiver_address_2' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ 2: </div>
                               <div class="col-md-7 value">
-                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html_textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
           

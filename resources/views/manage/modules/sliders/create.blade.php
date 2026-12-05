@@ -74,7 +74,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="col-md-3 control-label">{{__('common.sliders.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! html()->textarea($key, old($key))->attributes(['class' => 'form-control', 'rows' => '2', 'placeholder' => __('common.sliders.'.$key.'_placeholder') ]) !!}
+                        {!! html_textarea($key, old($key))->attributes(['class' => 'form-control', 'rows' => '2', 'placeholder' => __('common.sliders.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>

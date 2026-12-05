@@ -96,7 +96,7 @@
             <label class="control-label col-md-3">{{__('common.customers.'.$key.'')}}
             </label>
             <div class="col-md-9">
-                {!! html()->textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'rows' => 3]) !!}
+                {!! html_textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'rows' => 3]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>

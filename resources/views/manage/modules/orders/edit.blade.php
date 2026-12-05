@@ -94,7 +94,7 @@
                           <div class="row static-info">
                             <div class="col-md-5 name"> Ghi chú: </div>
                             <div class="col-md-7 value">
-                              {{  html()->textarea($key, old($key, $record->{$key}))->attributes([ 'cols'=> 30, 'rows' => 3,'class' => 'form-control', 'placeholder' => 'Ghi chú']) }}
+                              {{  html_textarea($key, old($key, $record->{$key}))->attributes([ 'cols'=> 30, 'rows' => 3,'class' => 'form-control', 'placeholder' => 'Ghi chú']) }}
                             </div>
                           </div>
                         </div>
@@ -131,7 +131,7 @@
                           <div class="row static-info">
                             <div class="col-md-5 name"> Địa chỉ: </div>
                             <div class="col-md-7 value">
-                              {{ html()->textarea(convert_input_name($key), old(convert_input_name($key), $deliveries->{get_name_convert_input($key)}))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                              {{ html_textarea(convert_input_name($key), old(convert_input_name($key), $deliveries->{get_name_convert_input($key)}))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                             </div>
                           </div>
                         </div>
@@ -259,7 +259,7 @@
                           <div class="row static-info">
                             <div class="col-md-5 name"> Địa chỉ: </div>
                             <div class="col-md-7 value">
-                              {{ html()->textarea(convert_input_name($key), old(convert_input_name($key), $deliveries->{get_name_convert_input($key)}))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                              {{ html_textarea(convert_input_name($key), old(convert_input_name($key), $deliveries->{get_name_convert_input($key)}))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                             </div>
                           </div>
 

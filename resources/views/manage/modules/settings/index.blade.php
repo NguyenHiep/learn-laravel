@@ -283,7 +283,7 @@
                       </label>
                       <div class="col-md-10">
 
-                        {!! html()->textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes([
+                        {!! html_textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes([
                             'class' => 'tinymce_editor form-control',
                             'rows' => 6,
                             'data-error-container' => '#editor2_error'
@@ -298,7 +298,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-10">
-                        {!! html()->textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes([
+                        {!! html_textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes([
                             'class' => 'tinymce_editor form-control',
                             'rows' => 6,
                             'data-error-container' => '#editor2_error'

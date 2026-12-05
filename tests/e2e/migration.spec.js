@@ -105,6 +105,22 @@ test('category create, image upload, edit and delete', async ({ page }, testInfo
   await expect(page).toHaveURL(/\/manage\/categories$/)
 })
 
+test('cart notifications render product names as text', async ({ page }) => {
+  const message = 'Added <img src=x onerror="window.__cartXss=true"> & Tea'
+  await page.route('**/checkout/addtocart', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ status: 'success', message, data: { quantity: 1 } })
+  }))
+  await page.goto('/san-pham')
+  await page.locator('.mainproduct .divtext a.title').first().click()
+  await page.locator('button.add-to-cart').click()
+  const notification = page.locator('#toast-container .toast-message')
+  await expect(notification).toHaveText(message)
+  await expect(notification.locator('img')).toHaveCount(0)
+  expect(await page.evaluate(() => window.__cartXss)).toBeUndefined()
+})
+
 test('guest cart and checkout produce a confirmation', async ({ page }) => {
   await page.goto('/san-pham')
   await page.locator('.mainproduct .divtext a.title').first().click()

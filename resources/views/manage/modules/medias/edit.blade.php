@@ -39,7 +39,7 @@
               <div class="form-group">
                 <label class="control-label">{{__('common.posts.medias.'.$key.'')}}
                 </label>
-                {!! html()->textarea(convert_input_name($key), old($key, $record->posts_medias_info->caption))->attributes(['class' => 'form-control',
+                {!! html_textarea(convert_input_name($key), old($key, $record->posts_medias_info->caption))->attributes(['class' => 'form-control',
                   'placeholder' => __('common.posts.medias.'.$key.'_placeholder'),
                   'rows' => 3
                   ])
@@ -60,7 +60,7 @@
               <div class="form-group">
                 <label class="control-label">{{__('common.posts.medias.'.$key.'')}}
                 </label>
-                {!! html()->textarea(convert_input_name($key), old(convert_input_name($key), $record->posts_medias_info->description))->attributes(['class' => 'form-control',
+                {!! html_textarea(convert_input_name($key), old(convert_input_name($key), $record->posts_medias_info->description))->attributes(['class' => 'form-control',
                   'placeholder' => __('common.posts.medias.'.$key.'_placeholder'),
                   'rows' => 3
                   ])

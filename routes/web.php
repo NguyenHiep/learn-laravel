@@ -46,7 +46,7 @@ Route::prefix('manage')->name('manage.')->namespace('Manage')->group(function ()
             Route::get('/folders', 'FolderController@getFolders')->name('getFolders');
             Route::get('/crop', 'CropController@getCrop')->name('getCrop');
             Route::get('/cropimage', 'CropController@getCropimage')->name('getCropimage');
-            Route::get('/cropnewimage', 'CropController@getNewCropimage')->name('getCropimage');
+            Route::get('/cropnewimage', 'CropController@getNewCropimage')->name('getNewCropimage');
             Route::get('/rename', 'RenameController@getRename')->name('getRename');
             Route::get('/resize', 'ResizeController@getResize')->name('getResize');
             Route::get('/doresize', 'ResizeController@performResize')->name('performResize');

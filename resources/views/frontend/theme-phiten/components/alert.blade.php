@@ -2,6 +2,7 @@
   toastr.options = {
     'closeButton': true,
     'debug': false,
+    'escapeHtml': true,
     'positionClass': 'toast-top-right',
     'showDuration': '1000',
     'hideDuration': '5000',

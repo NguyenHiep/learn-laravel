@@ -29,17 +29,29 @@ docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USE
   < database/sql/learn_laravel13_dev.sql
 
 docker compose run --rm app php artisan migrate --force
-docker compose run --rm app php artisan storage:link
+ln -s ../storage/app/public public/storage
 docker compose run --rm --no-deps app sh -c 'mkdir -p storage/framework/cache/data && chown -R www-data:www-data storage bootstrap/cache && chmod -R ug+rwX storage bootstrap/cache'
 docker compose up -d --wait app web
 ```
 
-`.env.example` sets `COMPOSE_PROJECT_NAME=learn-laravel13`, app port 8080 and Mailpit
-port 8025. Change project name/ports for independent copies. The database is not
-published to the host. Web and Mailpit ports bind only to localhost.
+`.env.example` sets `COMPOSE_PROJECT_NAME=learn-laravel13`, app port 8080, MySQL
+host port 3307 and Mailpit port 8025. Change project name/ports for independent
+copies. All published ports bind only to localhost.
+MySQL also has a dedicated Docker network for host port publishing; the backend
+network remains internal.
 The permissions command makes Laravel's writable directories available to
 PHP-FPM, including on Linux bind mounts. Runtime cache/session locks use a named
 volume shared by app and queue, avoiding host file-sharing races.
+
+The relative `public/storage` link works both on the host and in Docker. If
+images return 404 after creating an absolute link, verify that `public/storage`
+is a symbolic link, remove that link (not `storage/app/public`), and recreate it:
+
+```bash
+ls -ld public/storage
+test -L public/storage && rm public/storage
+ln -s ../storage/app/public public/storage
+```
 
 The supplied SQL contains the current schema and migration history, so `migrate`
 initially reports no pending migrations. **Do not run the old SQL patch chain or
@@ -55,6 +67,16 @@ the default `db:seed`** as part of this installation.
 Subsequent starts need only `docker compose up -d --wait`. Stop with
 `docker compose down`; the database volume is retained. Do not add `--volumes`
 unless deliberately deleting the disposable development database.
+
+## MySQL Workbench
+
+Create a **Standard TCP/IP** connection with hostname `127.0.0.1`, port `3307`
+(or `MYSQL_PORT` from `.env`), username `DB_USERNAME`, password `DB_PASSWORD`,
+and default schema `DB_DATABASE`. The example values are `laravel`,
+`local-development-only`, and `learn_laravel`.
+
+Laravel uses `DB_HOST=db` and `DB_PORT=3306` inside Docker; leave these unchanged.
+After changing `MYSQL_PORT`, run `docker compose up -d --wait db` to apply it.
 
 ## DevQA account and data
 
@@ -77,6 +99,40 @@ are not carried into the fixture.
 `Database\Seeders\DevQaSeeder` is a **destructive fixture-building utility**, gated
 to local/testing. Do not run it against valuable data. Regular installation uses
 the exported SQL instead.
+
+## Optional HTML content encoding
+
+The app can store free-form content and descriptions as HTML entities while
+displaying their original formatting. Existing data is not changed automatically:
+`HTML_CONTENT_ENCODED` defaults to `false` until the SQL migration has completed.
+Technical fields, names, email addresses, slugs and passwords are not converted.
+
+To enable it on an existing MySQL 8.4 database, first take and verify a backup,
+then stop all application writes, including queue workers. During a maintenance
+window, confirm the configured database is the intended target. The database
+user needs privileges to create and drop a routine and to alter and update the
+affected tables:
+
+```bash
+docker compose exec app php artisan down
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' \
+  < database/sql/encode_html_content_v1.sql
+```
+
+Only after the SQL succeeds, set `HTML_CONTENT_ENCODED=true` in `.env`, then run:
+
+```bash
+docker compose exec app php artisan optimize:clear
+docker compose exec app php artisan up
+```
+
+Keep the application in maintenance mode if the SQL fails; investigate or restore
+the backup before proceeding. The script refuses a second run. It widens affected
+content columns to `LONGTEXT`; MySQL schema changes are not transactional even
+though content updates are. Restore a backup to undo the conversion. Do not enable
+the flag on an unconverted database or leave it disabled after converting data.
+Encoding is not HTML sanitization: formatted HTML is still rendered as HTML and
+requires trusted input or a separate sanitization policy.
 
 ## Local debugging and logs
 
