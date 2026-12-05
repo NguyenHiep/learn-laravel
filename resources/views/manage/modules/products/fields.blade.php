@@ -22,7 +22,7 @@
                         <span class="required"> * </span>
                     </label>
                     <div class="col-md-10">
-                        {!! Form::text($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control', 'placeholder' => 'Vui lòng nhập tên sản phẩm']) !!}
+                        {!! html()->text($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'placeholder' => 'Vui lòng nhập tên sản phẩm']) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                 </div>
@@ -32,7 +32,7 @@
                         <span class="required"> * </span>
                     </label>
                     <div class="col-md-10">
-                        {!! Form::text($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control text-uppercase', 'placeholder' => 'SKU']) !!}
+                        {!! html()->text($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control text-uppercase', 'placeholder' => 'SKU']) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                 </div>
@@ -41,21 +41,21 @@
                     <label class="col-md-2 control-label">Giá bán:
                         <span class="required"> * </span>
                     </label>
-                    <div class="col-md-10">{!! Form::number($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control', 'placeholder' => 'Nhập giá bán', 'min' => 0]) !!}
+                    <div class="col-md-10">{!! html()->number($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'placeholder' => 'Nhập giá bán', 'min' => 0]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                 </div>
                 @php $key='sale_price'; @endphp
                 <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="col-md-2 control-label">Giá khuyến mãi:</label>
-                    <div class="col-md-10">{!! Form::number($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control', 'placeholder' => 'Giá khuyến mãi', 'min' => 0]) !!}
+                    <div class="col-md-10">{!! html()->number($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'placeholder' => 'Giá khuyến mãi', 'min' => 0]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                 </div>
                 @php $key='quantity'; @endphp
                 <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="col-md-2 control-label">Số lượng:  <span class="required"> * </span> </label>
-                    <div class="col-md-10">{!! Form::number($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control', 'placeholder' => 'Số lượng sản phẩm', 'min' => 0]) !!}
+                    <div class="col-md-10">{!! html()->number($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'placeholder' => 'Số lượng sản phẩm', 'min' => 0]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                 </div>
@@ -168,7 +168,7 @@
             <div class="form-group @if ($errors->has($key)) has-error  @endif">
                 <label class="col-md-2 control-label">Mô tả ngắn:</label>
                 <div class="col-md-10">
-                    {!! Form::textarea($key, old($key, $record->{$key} ?? null), ['class' => 'form-control tinymce_editor', 'rows' => '2', 'placeholder' => 'Vui lòng nhập mô tả ngắn']) !!}
+                    {!! html_textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control tinymce_editor', 'rows' => '2', 'placeholder' => 'Vui lòng nhập mô tả ngắn']) !!}
                     @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                 </div>
             </div>
@@ -178,7 +178,7 @@
                     <span class="required"> * </span>
                 </label>
                 <div class="col-md-10">
-                    {!! Form::textarea($key, old($key, $record->{$key} ?? null), ['class' => 'form-control tinymce_editor', 'rows' => '3', 'placeholder' => 'Vui lòng nhập mô tả']) !!}
+                    {!! html_textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control tinymce_editor', 'rows' => '3', 'placeholder' => 'Vui lòng nhập mô tả']) !!}
                     @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                 </div>
             </div>
@@ -189,7 +189,7 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">Meta Title:</label>
                     <div class="col-md-10">
-                        {!! Form::text($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control maxlength-handler', 'maxlength' => '100', 'placeholder' => 'Meta title']) !!}
+                        {!! html()->text($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control maxlength-handler', 'maxlength' => '100', 'placeholder' => 'Meta title']) !!}
                         <span class="help-block"> tối đa 100 ký tự </span>
                     </div>
                 </div>
@@ -197,7 +197,7 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">Meta Keywords:</label>
                     <div class="col-md-10">
-                        {!! Form::textarea($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control maxlength-handler', 'maxlength' => '1000', 'rows' => '3', 'placeholder' => 'Meta Keywords']) !!}
+                        {!! html_textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control maxlength-handler', 'maxlength' => '1000', 'rows' => '3', 'placeholder' => 'Meta Keywords']) !!}
                         <span class="help-block"> tối đa 1000 ký tự</span>
                     </div>
                 </div>
@@ -205,7 +205,7 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">Meta Description:</label>
                     <div class="col-md-10">
-                        {!! Form::textarea($key,  old($key, $record->{$key} ?? null), ['class' => 'form-control maxlength-handler', 'maxlength' => '255', 'rows' => '4', 'placeholder' => 'Meta Description']) !!}
+                        {!! html_textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control maxlength-handler', 'maxlength' => '255', 'rows' => '4', 'placeholder' => 'Meta Description']) !!}
                         <span class="help-block"> tối đa 255 ký tự </span>
                     </div>
                 </div>

@@ -38,7 +38,7 @@ class PostsController extends BackendController
      *
      * @return \Illuminate\Validation\Validator
      */
-    protected static function validator(array $data, int $id = null)
+    protected static function validator(array $data, ?int $id = null)
     {
         return Validator::make($data, [
             'post_title' => 'required|string|unique:posts,post_title,' . $id,

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DRIVER', 'local'),
+    'default' => env('FILESYSTEM_DISK', env('FILESYSTEM_DRIVER', 'public')),
 
     /*
     |--------------------------------------------------------------------------
@@ -27,6 +27,10 @@ return [
     */
 
     'cloud' => env('FILESYSTEM_CLOUD', 's3'),
+
+    'links' => [
+        public_path('storage') => storage_path('app/public'),
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -53,6 +57,7 @@ return [
             'root' => storage_path('app/public'),
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
+            'throw' => true,
         ],
 
         's3' => [

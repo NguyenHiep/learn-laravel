@@ -17,7 +17,7 @@
       <h3 class="page-title"> {{__('static.manage.settings.theme_options.page_title')}}  </h3>
       <div class="row">
         <div class="col-md-12">
-        {!! Form::open(['route' => 'manage.settings.theme_options.stored', 'id' => 'form_sample_3', 'class'=> 'form-horizontal', 'files' => true]) !!}
+        {!! html()->form('POST', route('manage.settings.theme_options.stored'))->acceptsFiles()->attributes(['id' => 'form_sample_3', 'class' => 'form-horizontal'])->open() !!}
         <!-- BEGIN VALIDATION STATES-->
           <div class="portlet light portlet-fit portlet-form bordered">
             <div class="portlet-title">
@@ -42,11 +42,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -58,11 +58,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -74,11 +74,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -90,11 +90,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -106,11 +106,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -122,11 +122,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -138,11 +138,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -161,11 +161,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -177,11 +177,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -193,11 +193,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -209,11 +209,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -225,11 +225,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -241,11 +241,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -257,11 +257,11 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="radio-list">
-                        @foreach(__('selector.status') as $k => $val)
+                        @foreach(__('selector.theme_options_status') as $k => $val)
                           @if($params[$key] == $k)
-                            <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @else
-                            <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                            <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                           @endif
                         @endforeach
                       </div>
@@ -281,11 +281,11 @@
                            <span class="required"> * </span>
                          </label>
                          <div class="radio-list">
-                           @foreach(__('selector.status') as $k => $val)
+                           @foreach(__('selector.theme_options_status') as $k => $val)
                              @if($params[$key] == $k)
-                               <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @else
-                               <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @endif
                            @endforeach
                          </div>
@@ -297,11 +297,11 @@
                            <span class="required"> * </span>
                          </label>
                          <div class="radio-list">
-                           @foreach(__('selector.status') as $k => $val)
+                           @foreach(__('selector.theme_options_status') as $k => $val)
                              @if($params[$key] == $k)
-                               <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @else
-                               <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @endif
                            @endforeach
                          </div>
@@ -313,11 +313,11 @@
                            <span class="required"> * </span>
                          </label>
                          <div class="radio-list">
-                           @foreach(__('selector.status') as $k => $val)
+                           @foreach(__('selector.theme_options_status') as $k => $val)
                              @if($params[$key] == $k)
-                               <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @else
-                               <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @endif
                            @endforeach
                          </div>
@@ -329,11 +329,11 @@
                            <span class="required"> * </span>
                          </label>
                          <div class="radio-list">
-                           @foreach(__('selector.status') as $k => $val)
+                           @foreach(__('selector.theme_options_status') as $k => $val)
                              @if($params[$key] == $k)
-                               <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @else
-                               <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                               <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                              @endif
                            @endforeach
                          </div>
@@ -344,13 +344,13 @@
                        @php $key = 'limit_number_category'; @endphp
                        <div class="col-md-12 form-group @if ($errors->has($key)) has-error  @endif">
                          <label class="control-label">{{__('common.settings.theme_options.'. $key .'')}} </label>
-                         {!! Form::number($key, isset($params[$key]) ? $params[$key] : old($key), ['class' => 'form-control', 'min' => 0]) !!}
+                         {!! html()->number($key, isset($params[$key]) ? $params[$key] : old($key))->attributes(['class' => 'form-control', 'min' => 0]) !!}
                          @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                        </div>
                        @php $key = 'limit_number_product_comment'; @endphp
                        <div class="col-md-12 form-group @if ($errors->has($key)) has-error  @endif">
                          <label class="control-label">{{__('common.settings.theme_options.'. $key .'')}}</label>
-                         {!! Form::number($key, isset($params[$key]) ? $params[$key] : old($key), ['class' => 'form-control', 'min' => 0]) !!}
+                         {!! html()->number($key, isset($params[$key]) ? $params[$key] : old($key))->attributes(['class' => 'form-control', 'min' => 0]) !!}
                          @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                        </div>
                      </div>
@@ -368,11 +368,11 @@
                           <span class="required"> * </span>
                         </label>
                         <div class="radio-list">
-                          @foreach(__('selector.status') as $k => $val)
+                          @foreach(__('selector.theme_options_status') as $k => $val)
                             @if($params[$key] == $k)
-                              <label> {!! Form::radio($key, $k, true) !!} {{ $val }} </label>
+                              <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                             @else
-                              <label> {!! Form::radio($key, $k) !!} {{ $val }} </label>
+                              <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{ $val }} </label>
                             @endif
                           @endforeach
                         </div>
@@ -383,13 +383,13 @@
                       @php $key = 'limit_number_post'; @endphp
                       <div class="col-md-12 form-group @if ($errors->has($key)) has-error  @endif">
                         <label class="control-label">{{__('common.settings.theme_options.'. $key .'')}} </label>
-                        {!! Form::number($key, isset($params[$key]) ? $params[$key] : old($key), ['class' => 'form-control', 'min' => 0]) !!}
+                        {!! html()->number($key, isset($params[$key]) ? $params[$key] : old($key))->attributes(['class' => 'form-control', 'min' => 0]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                       @php $key = 'limit_number_post_comment'; @endphp
                       <div class="col-md-12 form-group @if ($errors->has($key)) has-error  @endif">
                         <label class="control-label">{{__('common.settings.theme_options.'. $key .'')}}</label>
-                        {!! Form::number($key, isset($params[$key]) ? $params[$key] : old($key), ['class' => 'form-control', 'min' => 0]) !!}
+                        {!! html()->number($key, isset($params[$key]) ? $params[$key] : old($key))->attributes(['class' => 'form-control', 'min' => 0]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -407,7 +407,7 @@
               </div>
             </div>
           </div>
-          {!! Form::close() !!}
+          {!! html()->form()->close() !!}
         </div>
       </div>
     </div>

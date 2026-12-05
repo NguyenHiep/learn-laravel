@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Support\HtmlContent;
 use DB;
 use Prettus\Repository\Eloquent\BaseRepository;
 use Prettus\Repository\Criteria\RequestCriteria;
@@ -81,7 +82,13 @@ class ProductCommentRepositoryEloquent extends BaseRepository implements Product
             ->whereNull('c.deleted_at')
             ->whereNull('p.deleted_at')
             ->orderByDesc('pc.created_at')
-            ->paginate($limit);
+            ->paginate($limit)
+            ->through(function ($comment) {
+                if (config('html_content.encoded')) {
+                    $comment->content = HtmlContent::decode($comment->content);
+                }
+                return $comment;
+            });
     }
 
 }

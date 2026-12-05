@@ -23,7 +23,7 @@
       <h3 class="page-title"> {{__('static.manage.posts.posts.edit')}}  </h3>
       <!-- END PAGE TITLE-->
       <div class="row">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\PostsController@update',$record->id], 'files' => true]) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\PostsController@update',$record->id]))->acceptsFiles()->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-title">
@@ -39,7 +39,7 @@
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control', 'required' => 'required','placeholder' => __('common.posts.posts.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control', 'required' => 'required','placeholder' => __('common.posts.posts.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
                 </div>
 
                 @php $key = 'post_slug'; @endphp
@@ -47,15 +47,14 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}} : <a href="#"> {{url('/').'/'.$record->post_slug}} </a>
                   </label>
-                  {!! Form::hidden($key, old($key), ['id' => 'slug']) !!}
+                  {!! html()->hidden($key, old($key))->attributes(['id' => 'slug']) !!}
                 </div>
 
                 @php $key = 'post_full'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key, html_entity_decode($record->{$key})) ,
-                    [
+                  {!! html_textarea($key, old($key, $record->{$key}))->attributes([
                       'class' => 'tinymce_editor form-control',
                       'rows' => 9
                     ])
@@ -66,15 +65,14 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control','placeholder' => __('common.posts.posts.'.$key.'_placeholder')]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control','placeholder' => __('common.posts.posts.'.$key.'_placeholder')]) !!}
                 </div>
 
                 @php $key = 'post_intro'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key) ,
-                  [
+                  {!! html_textarea($key, old($key))->attributes([
                   'class' => 'form-control',
                   'rows' => 3,
                   'placeholder' => __('common.posts.posts.'.$key.'_placeholder')
@@ -107,9 +105,9 @@
                   <div class="radio-list">
                     @foreach(__('selector.post_status') as $k =>$val)
                       @if($record->{$key} == $k)
-                        <label class="radio-inline"> {!! Form::radio($key, $k, true) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @else
-                        <label class="radio-inline"> {!! Form::radio($key, $k) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @endif
                     @endforeach
                   </div>
@@ -139,9 +137,9 @@
                 <div class="radio-list">
                   @foreach(__('selector.format') as $k =>$val)
                     @if($record->{$key} == $k)
-                      <label> {!! Form::radio($key, $k, true) !!}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
+                      <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
                     @else
-                      <label> {!! Form::radio($key, $k) !!}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
+                      <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
                     @endif
                   @endforeach
                 </div>
@@ -244,7 +242,7 @@
             </div>
           </div>
         </div> <!-- End .col-md-3 -->
-        {!! Form::close() !!}
+        {!! html()->closeModelForm() !!}
       </div>
       <!-- END CONTENT BODY -->
     </div>

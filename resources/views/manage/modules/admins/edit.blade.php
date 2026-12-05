@@ -25,7 +25,7 @@
 
       <div class="row">
         <div class="col-md-12">
-        {!! Form::model($user, ['method' => 'PATCH', 'action' => ['Manage\AdminsController@update', $user->id] , 'class'=> 'form-horizontal', 'files' => true]) !!}
+        {!! html()->modelForm($user, 'PATCH', action(...['Manage\AdminsController@update', $user->id]))->acceptsFiles()->attributes(['class' => 'form-horizontal'])->open() !!}
 
         <!-- BEGIN VALIDATION STATES-->
           <div class="portlet light portlet-fit portlet-form bordered">
@@ -64,7 +64,7 @@
                                echo (!empty($user->{$key})) ? '<span class="fileinput-new"> Thay đổi ảnh </span>' : '<span class="fileinput-new"> Chọn hình ảnh </span>';
                              @endphp
                               <span class="fileinput-exists"> Ảnh khác </span>
-                              {{ Form::file($key) }} </span>
+                              {{ html()->file($key) }} </span>
                             <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> Gỡ bỏ </a>
                           </div>
                         </div>
@@ -77,7 +77,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::email($key, old($key, $user->{$key}), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.admins.'.$key.'_placeholder')]) !!}
+                        {!! html()->email($key, old($key, $user->{$key}))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.admins.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -87,7 +87,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, old($key,$user->{$key}), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.admins.'.$key.'_placeholder')]) !!}
+                        {!! html()->text($key, old($key,$user->{$key}))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.admins.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -95,7 +95,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.admins.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::password($key, ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.admins.'.$key.'_placeholder')]) !!}
+                        {!! html()->password($key)->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.admins.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -105,7 +105,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::select($key, __('selector.levels'), old($key, $user->{$key}),['class' => 'form-control select2me']) !!}
+                        {!! html()->select($key, __('selector.levels'), old($key, $user->{$key}))->attributes(['class' => 'form-control select2me']) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -115,7 +115,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::select($key, $roles, old($key, $userRole),['class' => 'form-control select2me']) !!}
+                        {!! html()->select($key, $roles, old($key, $userRole))->attributes(['class' => 'form-control select2me']) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -128,9 +128,9 @@
                         <div class="radio-list">
                           @foreach(__('selector.status') as $k =>$val)
                             @if($k == $user->{$key})
-                              <label> {!! Form::radio($key, $k, true) !!}  {{ $val }} </label>
+                              <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @else
-                              <label> {!! Form::radio($key, $k) !!}  {{ $val }} </label>
+                              <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @endif
                           @endforeach
                         </div>
@@ -151,7 +151,7 @@
             </div>
             <!-- END VALIDATION STATES-->
           </div>
-          {!! Form::close() !!}
+          {!! html()->closeModelForm() !!}
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@
                 <span class="required"> * </span>
             </label>
             <div class="col-md-9">
-                {!! Form::text($key, old($key, $record->{$key} ?? null), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
+                {!! html()->text($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -16,7 +16,7 @@
                 <span class="required"> * </span>
             </label>
             <div class="col-md-9">
-                {!! Form::text($key, old($key, $record->{$key} ?? null), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
+                {!! html()->text($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -26,7 +26,7 @@
                 <span class="required"> * </span>
             </label>
             <div class="col-md-9">
-                {!! Form::text($key, old($key, $record->{$key} ?? null), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
+                {!! html()->text($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -36,7 +36,7 @@
                 <span class="required">{{ !empty($record->id) ? '' : '*' }}</span>
             </label>
             <div class="col-md-9">
-                {!! Form::password($key, ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
+                {!! html()->password($key)->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -46,7 +46,7 @@
                 <span class="required"> * </span>
             </label>
             <div class="col-md-9">
-                {!! Form::tel($key, old($key, $record->{$key} ?? null), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
+                {!! html()->input('tel', $key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -56,7 +56,7 @@
                 <span class="required"> * </span>
             </label>
             <div class="col-md-9">
-                {!! Form::email($key, old($key, $record->{$key} ?? null), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
+                {!! html()->email($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.customers.'.$key.'_placeholder')]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -69,11 +69,11 @@
                 <div class="radio-list">
                     @if(!empty(__('selector.gender')))
                         @foreach(__('selector.gender') as $k =>$val)
-                           {{-- <label> {!! Form::radio($key, $k, true) !!}  {{ $val }} </label>--}}
+                           {{-- <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}  {{ $val }} </label>--}}
                             @if(!empty($record->{$key}) && $k == $record->{$key})
-                                <label> {!! Form::radio($key, $k, true) !!}  {{ $val }} </label>
+                                <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @else
-                                <label> {!! Form::radio($key, $k) !!}  {{ $val }} </label>
+                                <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @endif
                         @endforeach
 
@@ -87,7 +87,7 @@
             <label class="control-label col-md-3">{{__('common.customers.'.$key.'')}}
             </label>
             <div class="col-md-9">
-                {!! Form::date($key, old($key, $record->{$key} ?? null), ['class' => 'form-control']) !!}
+                {!! html()->date($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control']) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -96,7 +96,7 @@
             <label class="control-label col-md-3">{{__('common.customers.'.$key.'')}}
             </label>
             <div class="col-md-9">
-                {!! Form::textarea($key, old($key, $record->{$key} ?? null), ['class' => 'form-control', 'rows' => 3]) !!}
+                {!! html_textarea($key, old($key, $record->{$key} ?? null))->attributes(['class' => 'form-control', 'rows' => 3]) !!}
                 @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
             </div>
         </div>
@@ -118,7 +118,7 @@
                                   echo (!empty($record->{$key})) ? '<span class="fileinput-new"> Thay đổi ảnh </span>' : '<span class="fileinput-new"> Chọn hình ảnh </span>';
                               @endphp
                             <span class="fileinput-exists"> Ảnh khác </span>
-                            {{ Form::file($key) }}
+                            {{ html()->file($key) }}
                         </span>
 
                         <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> Gỡ bỏ </a>
@@ -137,9 +137,9 @@
                     @if(!empty(__('selector.status')))
                         @foreach(__('selector.status') as $k => $val)
                             @if(!empty($record->{$key}) && $k == $record->{$key})
-                                <label> {!! Form::radio($key, $k, true) !!}  {{ $val }} </label>
+                                <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @else
-                                <label> {!! Form::radio($key, $k) !!}  {{ $val }} </label>
+                                <label> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                             @endif
                         @endforeach
                     @endif

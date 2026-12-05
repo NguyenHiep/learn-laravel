@@ -1,8 +1,9 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Entities\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -14,19 +15,11 @@ class PermissionsTableSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(string $adminEmail = 'admin@gmail.com')
     {
         // Reset cached roles and permissions
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        // Reset all table permission
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('roles')->truncate();
-        DB::table('permissions')->truncate();
-        DB::table('model_has_permissions')->truncate();
-        DB::table('model_has_roles')->truncate();
-        DB::table('role_has_permissions')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
         // Insert data
         $permissions = [
             'category-list',
@@ -111,7 +104,7 @@ class PermissionsTableSeeder extends Seeder
         ]);
         $roleAdmin->givePermissionTo(Permission::where('guard_name', 'user')->get());
 
-        $user = User::where('email', 'admin@gmail.com')->first();
+        $user = User::where('email', $adminEmail)->firstOrFail();
         $user->assignRole($roleAdmin);
 
     }

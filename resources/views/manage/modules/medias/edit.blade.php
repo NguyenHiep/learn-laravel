@@ -23,7 +23,7 @@
       <h3 class="page-title"> {{__('static.manage.medias.edit')}}  </h3>
       <!-- END PAGE TITLE-->
       <div class="row">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\MediasController@update',$record->id] ,'files' => true]) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\MediasController@update',$record->id]))->acceptsFiles()->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-body" style="display: block; overflow: hidden">
@@ -39,8 +39,7 @@
               <div class="form-group">
                 <label class="control-label">{{__('common.posts.medias.'.$key.'')}}
                 </label>
-                {!! Form::textarea(convert_input_name($key), old($key, $record->posts_medias_info->caption),
-                  ['class' => 'form-control',
+                {!! html_textarea(convert_input_name($key), old($key, $record->posts_medias_info->caption))->attributes(['class' => 'form-control',
                   'placeholder' => __('common.posts.medias.'.$key.'_placeholder'),
                   'rows' => 3
                   ])
@@ -51,8 +50,7 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.medias.'.$key.'')}}
                   </label>
-                  {!! Form::text(convert_input_name($key), old(convert_input_name($key), $record->posts_medias_info->alt),
-                    ['class' => 'form-control',
+                  {!! html()->text(convert_input_name($key), old(convert_input_name($key), $record->posts_medias_info->alt))->attributes(['class' => 'form-control',
                     'placeholder' => __('common.posts.medias.'.$key.'_placeholder'),
                     ])
                   !!}
@@ -62,8 +60,7 @@
               <div class="form-group">
                 <label class="control-label">{{__('common.posts.medias.'.$key.'')}}
                 </label>
-                {!! Form::textarea(convert_input_name($key), old(convert_input_name($key), $record->posts_medias_info->description),
-                  ['class' => 'form-control',
+                {!! html_textarea(convert_input_name($key), old(convert_input_name($key), $record->posts_medias_info->description))->attributes(['class' => 'form-control',
                   'placeholder' => __('common.posts.medias.'.$key.'_placeholder'),
                   'rows' => 3
                   ])
@@ -75,9 +72,9 @@
                 </label>
                 @foreach(__('selector.status') as $k =>$val)
                   @if($k == $record->posts_medias_info->lightbox)
-                    <label> {!! Form::radio(convert_input_name($key), $k, true) !!}  {{ $val }} </label>
+                    <label> {!! html()->radio(convert_input_name($key), false, $k)->checked((string) (html()->value(convert_input_name($key)) ?? (true ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                   @else
-                    <label> {!! Form::radio(convert_input_name($key), $k) !!}  {{ $val }} </label>
+                    <label> {!! html()->radio(convert_input_name($key), false, $k)->checked((string) (html()->value(convert_input_name($key)) ?? (false ? $k : null)) === (string) $k) !!}  {{ $val }} </label>
                   @endif
                 @endforeach
               </div>
@@ -122,7 +119,7 @@
             </div>
           </div>
         </div>
-        {!! Form::close() !!}
+        {!! html()->closeModelForm() !!}
       </div>
     </div>
     </div>

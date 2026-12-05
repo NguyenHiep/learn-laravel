@@ -5,7 +5,9 @@ namespace App\Model;
 use App\Observers\ProductsObserver;
 use App\Helpers\ToolbarConfig;
 use App\Model\ProductAttributes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
+#[ObservedBy(ProductsObserver::class)]
 class Products extends BaseModel
 {
 
@@ -50,11 +52,6 @@ class Products extends BaseModel
     public function productAttributes()
     {
         return $this->hasMany(ProductAttributes::class, 'product_id', 'id');
-    }
-
-    public static function boot() {
-        parent::boot();
-        Products::observe(new ProductsObserver());
     }
 
     public function getProductById($id)

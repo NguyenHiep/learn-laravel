@@ -3,8 +3,8 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Đơn hàng chi tiết - #{{ format_order_id($record->id) }}</title>
-  <link href="{{ asset('/css/manage/app.css') }}" rel="stylesheet" type="text/css" />
-  <link href="{{ asset('/manages/assets/pages/css/invoice.min.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('assets/manage/css/app.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/pages/css/invoice.min.css') }}" rel="stylesheet" type="text/css" />
   <style>
     body {
       background: transparent;
@@ -57,11 +57,11 @@
       <div class="row invoice-logo">
         <div class="col-xs-5 invoice-logo-space">
           @if(!empty($store_info->company_logo))
-              <img class="img-responsive" src="{{ Storage::url($store_info->company_logo) }}" alt="{{ $store_info->subtitle }}" style="max-width: 200px" />
+              <img class="img-responsive" src="{{ Storage::disk('public')->path($store_info->company_logo) }}" alt="{{ $store_info->subtitle }}" style="max-width: 200px" />
           @endif
         </div>
         <div class="col-xs-offset-1 col-xs-5 text-left">
-          <img src="{{ asset('/storage/barcode/' . strtolower(format_order_id($record->id).'c128.png')) }}" alt="{{$record->id}}" style="width: 200px; height: 50px"/>
+          <img src="data:image/png;base64,{{ $barcode }}" alt="{{$record->id}}" style="width: 200px; height: 50px"/>
           <p>
             Mã đơn vận: {{ format_order_id($record->id) }} <br/>
             Mã đơn hàng: <strong>{{ format_order_id($record->id) }}</strong>

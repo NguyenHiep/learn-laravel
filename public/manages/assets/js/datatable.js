@@ -5,6 +5,9 @@ $(document).ready(function () {
     objDataTables = elemBody.find(datatables).eq(0);
   // Call  method using datatable
   ajaxSetup();
+  objDataTables.on('click', 'a, button, input, select', function (event) {
+    event.stopPropagation();
+  });
   loadDatatables(objDataTables);
 });
 
