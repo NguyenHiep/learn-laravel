@@ -123,21 +123,24 @@ class DevQaSeeder extends Seeder
                 }
             }
 
-            DB::table('locations')->updateOrInsert(['id' => 1], [
-                'slug' => 'demo-city', 'code' => '1', 'is_active' => 1, 'delivery' => 1,
-                'country' => 'VN', 'created_at' => now(), 'updated_at' => now(),
-            ]);
-            DB::table('provinces')->updateOrInsert(['id' => 1], [
-                'slug' => 'demo-district', 'code' => '1', 'location_id' => 1,
-                'is_active' => 1, 'delivery' => 1, 'created_at' => now(), 'updated_at' => now(),
-            ]);
-            foreach (['vi', 'en'] as $locale) {
-                DB::table('location_translations')->updateOrInsert(['location_id' => 1, 'locale' => $locale], [
-                    'name' => 'Demo City', 'body' => 'Synthetic development location',
+            // Keep real geography (database/sql/geography_vn_v1.sql) intact; only seed a stub on empty tables.
+            if (!DB::table('locations')->exists()) {
+                DB::table('locations')->updateOrInsert(['id' => 1], [
+                    'slug' => 'demo-city', 'code' => '1', 'is_active' => 1, 'delivery' => 1,
+                    'country' => 'VN', 'created_at' => now(), 'updated_at' => now(),
                 ]);
-                DB::table('province_translations')->updateOrInsert(['province_id' => 1, 'locale' => $locale], [
-                    'name' => 'Demo District', 'body' => 'Synthetic development district',
+                DB::table('provinces')->updateOrInsert(['id' => 1], [
+                    'slug' => 'demo-district', 'code' => '1', 'location_id' => 1,
+                    'is_active' => 1, 'delivery' => 1, 'created_at' => now(), 'updated_at' => now(),
                 ]);
+                foreach (['vi', 'en'] as $locale) {
+                    DB::table('location_translations')->updateOrInsert(['location_id' => 1, 'locale' => $locale], [
+                        'name' => 'Demo City', 'body' => 'Synthetic development location',
+                    ]);
+                    DB::table('province_translations')->updateOrInsert(['province_id' => 1, 'locale' => $locale], [
+                        'name' => 'Demo District', 'body' => 'Synthetic development district',
+                    ]);
+                }
             }
 
             $product = DB::table('products')->where('status', 1)->whereNull('deleted_at')->first();

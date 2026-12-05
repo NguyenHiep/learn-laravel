@@ -20,11 +20,11 @@
                     <div class="text text_address">@{{ billing.address }}</div>
                 </div>
                 <div class="item">
-                    <div class="title">Quận/huyện:</div>
+                    <div class="title">Phường/Xã:</div>
                     <div class="text text_billing_district">@{{ getBillingStateName(billing.city) }}</div>
                 </div>
                 <div class="item">
-                    <div class="title">Bang /Tỉnh:</div>
+                    <div class="title">Tỉnh/Thành phố:</div>
                     <div class="text text_billing_state">@{{ getLocationName(billing.state) }}</div>
                 </div>
 
@@ -50,12 +50,12 @@
                 </div>
 
                 <div class="item">
-                    <div class="title">Quận/huyện:</div>
+                    <div class="title">Phường/Xã:</div>
                     <div class="text shipping_text_city">@{{ getShippingStateName(shipping.city) }}</div>
                 </div>
 
                 <div class="item">
-                    <div class="title">Thành phố:</div>
+                    <div class="title">Tỉnh/Thành phố:</div>
                     <div class="text shipping_text_state">@{{ getLocationName(shipping.state) }}</div>
                 </div>
             </div>

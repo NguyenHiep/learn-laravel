@@ -78,16 +78,15 @@
     @includeIf('frontend.theme-phiten._modules.review-product', ['settings' => $settings])
 @endsection
 @section('page-vue')
-    <script src='{{ asset('assets/js/owl.carousel.min.js') }}'></script>
-    <script src='{{ asset('assets/js/imagesloaded.pkgd.min.js') }}'></script>
-    <script src='{{ asset('assets/js/script_owl.js') }}'></script>
-    <script>
+    <script src="{{ asset('assets/js/owl.carousel.min.js') }}" defer></script>
+    <script src="{{ asset('assets/js/imagesloaded.pkgd.min.js') }}" defer></script>
+    <script src="{{ asset('assets/js/script_owl.js') }}" defer></script>
+    <script type="module">
       const MAX_NUMBER = 10;
       const MIN_NUMBER = 1;
 
-      var vm = new Vue({
-        el: '#wrapper',
-        data: {
+      StorefrontApp.mount({
+        data: () => ({
           quantity: 1,
           itemCart: {
             quantity: 1,
@@ -98,7 +97,7 @@
             product_id: '{{ $product->id }}',
             redirectUrl: '{{ route('checkout.cart.index') }}'
           }
-        },
+        }),
         created () {
           this.getListItemCart();
         },

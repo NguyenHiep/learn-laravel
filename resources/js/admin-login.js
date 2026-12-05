@@ -1,0 +1,15 @@
+// Admin login page. Order matches the former public/assets/manage/js/login.js bundle.
+// Metronic plugins target the jQuery 1.11 bundled with the theme (as before the Vite migration).
+import '@manage/global/plugins/jquery.min.js?classic'
+import '@manage/global/plugins/bootstrap/js/bootstrap.min.js?classic'
+import '@manage/global/plugins/js.cookie.min.js?classic'
+import '@manage/global/plugins/bootstrap-hover-dropdown/bootstrap-hover-dropdown.min.js?classic'
+import '@manage/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js?classic'
+import '@manage/global/plugins/jquery.blockui.min.js?classic'
+import '@manage/global/plugins/uniform/jquery.uniform.min.js?classic'
+import '@manage/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js?classic'
+import '@manage/global/plugins/jquery-validation/js/jquery.validate.min.js?classic'
+import '@manage/global/plugins/jquery-validation/js/additional-methods.min.js?classic'
+import '@manage/global/plugins/select2/js/select2.full.min.js?classic'
+import '@manage/global/scripts/app.min.js?classic'
+import '@manage/pages/scripts/login.min.js?classic'

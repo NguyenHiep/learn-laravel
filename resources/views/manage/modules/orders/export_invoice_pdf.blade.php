@@ -3,7 +3,12 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Đơn hàng chi tiết - #{{ format_order_id($record->id) }}</title>
-  <link href="{{ public_path('assets/manage/css/app.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/global/css/components.min.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/global/css/plugins.min.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/layouts/layout/css/layout.min.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/layouts/layout/css/themes/darkblue.css') }}" rel="stylesheet" type="text/css" />
+  <link href="{{ public_path('manages/assets/layouts/layout/css/custom.min.css') }}" rel="stylesheet" type="text/css" />
   <link href="{{ public_path('manages/assets/pages/css/invoice.min.css') }}" rel="stylesheet" type="text/css" />
   <style>
     body {

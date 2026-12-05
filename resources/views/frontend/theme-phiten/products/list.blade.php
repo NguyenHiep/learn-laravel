@@ -81,7 +81,7 @@
 @endsection
 
 @push('scripts')
-  <script type="text/javascript">
+  <script type="module">
     (function ($) {
       $(document).ready(function () {
         if ($(window).width() >= 768) {

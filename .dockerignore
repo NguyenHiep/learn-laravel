@@ -18,3 +18,5 @@ bootstrap/cache/*.php
 test-results
 playwright-report
 tests
+public/hot
+public/build

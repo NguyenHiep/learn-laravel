@@ -214,16 +214,16 @@
 @section('scripts')
     @parent
     <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <script src="{{asset('/manages/assets/global/plugins/moment.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/global/plugins/counterup/jquery.waypoints.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/global/plugins/counterup/jquery.counterup.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/global/plugins/flot/jquery.flot.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/global/plugins/flot/jquery.flot.resize.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/global/plugins/flot/jquery.flot.categories.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('/manages/assets/pages/scripts/ecommerce-dashboard.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/moment.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/counterup/jquery.waypoints.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/counterup/jquery.counterup.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/flot/jquery.flot.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/flot/jquery.flot.resize.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/global/plugins/flot/jquery.flot.categories.min.js')}}" type="text/javascript"></script>
+    <script defer src="{{asset('/manages/assets/pages/scripts/ecommerce-dashboard.js')}}" type="text/javascript"></script>
     <!-- END PAGE LEVEL SCRIPTS -->
-    <script>
+    <script type="module">
       function dashboardDateRange() {
         if (!jQuery().daterangepicker) {
           return;

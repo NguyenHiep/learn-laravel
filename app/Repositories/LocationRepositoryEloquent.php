@@ -42,6 +42,7 @@ class LocationRepositoryEloquent extends BaseRepository implements LocationRepos
                 $query->where('lt.locale', $this->app->getLocale());
             })->select(['l.id', 'l.code', 'lt.name'])
             ->where('l.is_active', self::STATUS_ACTIVE)
+            ->orderBy('l.id')
             ->get();
     }
 }

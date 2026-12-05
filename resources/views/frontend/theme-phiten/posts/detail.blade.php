@@ -75,7 +75,7 @@
     </main>
 @endsection
 @push('scripts')
-    <script src='{{ asset('assets/js/owl.carousel.min.js') }}'></script>
-    <script src='{{ asset('assets/js/imagesloaded.pkgd.min.js') }}'></script>
-    <script src='{{ asset('assets/js/script_owl.js') }}'></script>
+    <script src="{{ asset('assets/js/owl.carousel.min.js') }}" defer></script>
+    <script src="{{ asset('assets/js/imagesloaded.pkgd.min.js') }}" defer></script>
+    <script src="{{ asset('assets/js/script_owl.js') }}" defer></script>
 @endpush

@@ -108,11 +108,11 @@
 @section('scripts')
   @parent
   <!-- BEGIN PAGE LEVEL SCRIPTS -->
-  <script src="{{ asset('/manages/assets/global/plugins/bootstrap-summernote/summernote.min.js') }}"
+  <script defer src="{{ asset('/manages/assets/global/plugins/bootstrap-summernote/summernote.min.js') }}"
           type="text/javascript"></script>
-  <script src="{{ asset('/manages/assets/pages/scripts/components-editors.min.js') }}"
+  <script defer src="{{ asset('/manages/assets/pages/scripts/components-editors.min.js') }}"
           type="text/javascript"></script>
-  <script src=" {{ asset('/manages/assets/global/plugins/select2/js/select2.full.min.js') }}"
+  <script defer src=" {{ asset('/manages/assets/global/plugins/select2/js/select2.full.min.js') }}"
           type="text/javascript"></script>
   <!-- END PAGE LEVEL SCRIPTS -->
 @stop
