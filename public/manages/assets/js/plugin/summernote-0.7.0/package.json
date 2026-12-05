@@ -37,6 +37,6 @@
     "load-grunt-tasks": "0.2.0",
     "open": "0.0.4",
     "phantomjs": "^1.9.17",
-    "requirejs": "2.1.9"
+    "requirejs": "2.3.7"
   }
 }
