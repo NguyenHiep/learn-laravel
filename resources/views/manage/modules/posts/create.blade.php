@@ -23,7 +23,7 @@
       <h3 class="page-title"> {{__('static.manage.posts.posts.created')}}  </h3>
       <!-- END PAGE TITLE-->
       <div class="row">
-        {!! Form::open(['route' => 'manage.posts.store', 'files' => true]) !!}
+        {!! html()->form('POST', route('manage.posts.store'))->acceptsFiles()->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-title">
@@ -39,20 +39,19 @@
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control', 'required' => 'required','placeholder' => __('common.posts.posts.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control', 'required' => 'required','placeholder' => __('common.posts.posts.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
                 </div>
 
                 @php $key = 'post_slug'; @endphp
                 <div class="form-group">
-                  {!! Form::hidden($key, old($key), ['id' => 'slug']) !!}
+                  {!! html()->hidden($key, old($key))->attributes(['id' => 'slug']) !!}
                 </div>
 
                 @php $key = 'post_full'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                   </label>
-                  {!!  Form::textarea($key, old($key) ,
-                    [
+                  {!!  html()->textarea($key, old($key))->attributes([
                         'class' => 'tinymce_editor form-control',
                         'rows' => 9
                     ])
@@ -63,14 +62,14 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control','placeholder' => __('common.posts.posts.'.$key.'_placeholder')]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control','placeholder' => __('common.posts.posts.'.$key.'_placeholder')]) !!}
                 </div>
 
                 @php $key = 'post_intro'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.posts.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key) ,[
+                  {!! html()->textarea($key, old($key))->attributes([
                           'class' => 'form-control',
                           'rows' => 3,
                           'placeholder' => __('common.posts.posts.'.$key.'_placeholder')
@@ -103,7 +102,7 @@
                   @if(!empty(__('selector.post_status')))
                     <div class="radio-list">
                       @foreach(__('selector.post_status') as  $k =>$val)
-                          <label class="radio-inline"> {!! Form::radio($key, $k, ($k == old($key, config('define.STATUS_DISABLE'))) ? true : null) !!}    {{$val }} </label>
+                          <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? config('define.STATUS_DISABLE')) === (string) $k) !!}    {{$val }} </label>
                       @endforeach
                     </div>
                   @endif
@@ -131,7 +130,7 @@
               @if(!empty(__('selector.format')))
                 <div class="radio-list">
                   @foreach(__('selector.format') as $k =>$val)
-                      <label> {{ Form::radio($key, $k, ($k == old($key, 'standard')) ? true : null) }}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
+                      <label> {{ html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? 'standard') === (string) $k) }}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
                   @endforeach
                 </div>
               @endif
@@ -216,7 +215,7 @@
             </div>
           </div>
         </div> <!-- End .col-md-3 -->
-        {!! Form::close() !!}
+        {!! html()->form()->close() !!}
       </div>
       <!-- END CONTENT BODY -->
     </div>

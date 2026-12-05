@@ -10,6 +10,10 @@
 |
 */
 Auth::routes();
+Route::get('/up', function () {
+    DB::select('SELECT 1');
+    return response()->json(['status' => 'ok']);
+})->name('health');
 Route::get('/', 'HomeController@index')->name('home');
 Route::post('sendmail', ['as' => 'sendmail.create', 'uses' => 'Apis\ContactController@index']);
 // Route in backend

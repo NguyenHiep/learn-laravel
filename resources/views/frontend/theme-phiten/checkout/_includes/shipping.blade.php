@@ -16,7 +16,7 @@
     <template v-if="different_address == 1">
         @includeIf('frontend.theme-phiten.checkout._includes._shipping-receiver')
     </template>
-    <div class="paging-cart hidden-xs">
+    <div class="paging-cart">
         <a href="{{ route('checkout.cart.index') }}" class="prev"><i class="icon-arrow-14"></i> Quay trở lại </a>
         <button type="submit" class="btn next next-step ">Tiếp tục <i class="icon-arrow-14"></i></button>
     </div>

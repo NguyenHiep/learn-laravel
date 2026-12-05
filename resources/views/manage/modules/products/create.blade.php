@@ -23,7 +23,7 @@
       <h3 class="page-title"> Thêm mới sản phẩm </h3>
       <!-- END PAGE TITLE-->
       <div class="row">
-        {!! Form::open(['route' => 'manage.products.store', 'files' => true, 'class' => 'form-horizontal form-row-seperated']) !!}
+        {!! html()->form('POST', route('manage.products.store'))->acceptsFiles()->attributes(['class' => 'form-horizontal form-row-seperated'])->open() !!}
         <div class="col-md-9">
             <div class="portlet">
               <div class="portlet-title">
@@ -60,9 +60,9 @@
                   <div class="radio-list">
                     @foreach(__('selector.post_status') as $k =>$val)
                       @if($k === config('define.STATUS_DISABLE'))
-                        <label class="radio-inline"> {!! Form::radio($key, $k, true) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @else
-                        <label class="radio-inline"> {!! Form::radio($key, $k) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @endif
                     @endforeach
                   </div>
@@ -103,7 +103,7 @@
                   <span class="btn default btn-file">
                     <span class="fileinput-new"> Chọn hình ảnh </span>
                     <span class="fileinput-exists"> Ảnh khác </span>
-                    {{ Form::file($key) }}
+                    {{ html()->file($key) }}
                   </span>
                     <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> Gỡ bỏ </a>
                   </div>
@@ -114,7 +114,7 @@
           </div>
 
         </div>
-        {!! Form::close() !!}
+        {!! html()->form()->close() !!}
       </div>
     </div>
     <!-- END CONTENT BODY -->

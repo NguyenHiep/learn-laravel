@@ -38,7 +38,7 @@ class PagesController extends BackendController
      *
      * @return \Illuminate\Validation\Validator
      */
-    protected static function validator(array $data, int $id = null)
+    protected static function validator(array $data, ?int $id = null)
     {
         return Validator::make($data, [
             'page_title'  => 'required|string|unique:pages,page_title,' . $id,

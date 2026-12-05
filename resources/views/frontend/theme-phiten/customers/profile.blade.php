@@ -178,10 +178,10 @@
 
     </main>
 @endsection
-@push('scripts')
+@section('page-vue')
     <script>
       const STATE_URL = '@php echo route('checkout.state') @endphp';
-      new Vue({
+      var vm = new Vue({
         el: '#wrapper',
         data: {
           locations: @json($locations),
@@ -211,4 +211,4 @@
         }
       })
     </script>
-@endpush
+@endsection

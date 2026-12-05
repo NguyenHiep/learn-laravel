@@ -21,7 +21,7 @@
 
       <div class="row">
         <div class="col-md-12">
-        {!! Form::open(['route' => 'manage.customers.store', 'id' => 'form_sample_3', 'class'=> 'form-horizontal', 'files' => true]) !!}
+        {!! html()->form('POST', route('manage.customers.store'))->acceptsFiles()->attributes(['id' => 'form_sample_3', 'class' => 'form-horizontal'])->open() !!}
         <!-- BEGIN VALIDATION STATES-->
           <div class="portlet light portlet-fit portlet-form bordered">
             <div class="portlet-title">
@@ -50,7 +50,7 @@
             </div>
             <!-- END VALIDATION STATES-->
           </div>
-          {!! Form::close() !!}
+          {!! html()->form()->close() !!}
         </div>
       </div>
     </div>

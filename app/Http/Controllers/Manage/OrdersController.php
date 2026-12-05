@@ -17,7 +17,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
-use PDF;
+use Illuminate\Support\Facades\File;
+use Mpdf\Mpdf;
+use Mpdf\Output\Destination;
 
 class OrdersController extends BackendController
 {
@@ -271,16 +273,25 @@ class OrdersController extends BackendController
      */
     public function exportOrderPdf(Request $request, int $orderId)
     {
-        static $FILE_PDF    = 'invoice_%s_%s.pdf';
         $record             = $this->repository->find($orderId);
         $store_info         = app(SettingRepository::class)->getSettings();
         $data['record']     = $record;
         $data['store_info'] = $store_info;
         // Create barcode order deliveries
-        DNS1D::getBarcodePNGPath(format_order_id($record->id), 'C128', '1');
-        $pdf = PDF::loadView('manage.modules.orders.export_invoice_pdf', $data);
-        $name_pdf = printf($FILE_PDF, format_date($record->delivered_at, '%d%m%Y'), str_pad($record->id, 7, '0', 0));
-        return $pdf->stream($name_pdf);
+        $data['barcode'] = DNS1D::getBarcodePNG(format_order_id($record->id), 'C128', 1);
+        File::ensureDirectoryExists(config('pdf.tempDir'));
+        $pdf = new Mpdf([
+            'mode' => config('pdf.mode', 'utf-8'),
+            'format' => config('pdf.format', 'A4'),
+            'tempDir' => config('pdf.tempDir'),
+        ]);
+        $pdf->WriteHTML(view('manage.modules.orders.export_invoice_pdf', $data)->render());
+        $filename = sprintf('invoice_%s_%s.pdf', format_date($record->delivered_at, '%d%m%Y'), str_pad($record->id, 7, '0', STR_PAD_LEFT));
+
+        return response($pdf->Output($filename, Destination::STRING_RETURN), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.$filename.'"',
+        ]);
     }
 
 }

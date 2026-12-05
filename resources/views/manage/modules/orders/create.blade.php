@@ -19,7 +19,7 @@
       <h3 class="page-title"> Tạo mới đơn hàng</h3>
       <div class="row">
         <div class="col-md-12">
-          {!! Form::open(['route' => 'manage.orders.store']) !!}
+          {!! html()->form('POST', route('manage.orders.store'))->open() !!}
           <div class="portlet light portlet-fit portlet-datatable bordered">
             <div class="portlet-title">
               <div class="caption">
@@ -47,7 +47,7 @@
                               <div class="col-md-5 name"> Ngày đặt hàng: </div>
                               <div class="col-md-7 value">
                                 <div class="input-group date date-picker margin-bottom-5" data-date-format="dd/mm/yyyy">
-                                  {{ Form::text($key, old($key), ['class' => 'form-control form-filter input-sm', 'readonly','placeholder' => 'Ngày đặt hàng'])}}
+                                  {{ html()->text($key, old($key))->attributes(['class' => 'form-control form-filter input-sm', 'readonly','placeholder' => 'Ngày đặt hàng'])}}
                                   <span class="input-group-btn">
                                     <button class="btn btn-sm default" type="button">
                                       <i class="fa fa-calendar"></i>
@@ -61,7 +61,7 @@
                               <div class="col-md-5 name"> Ngày giao hàng: </div>
                               <div class="col-md-7 value">
                                 <div class="input-group date date-picker margin-bottom-5" data-date-format="dd/mm/yyyy">
-                                  {{ Form::text($key, old($key), ['class' => 'form-control form-filter input-sm', 'readonly','placeholder' => 'Ngày giao hàng'])}}
+                                  {{ html()->text($key, old($key))->attributes(['class' => 'form-control form-filter input-sm', 'readonly','placeholder' => 'Ngày giao hàng'])}}
                                   <span class="input-group-btn">
                                     <button class="btn btn-sm default" type="button">
                                       <i class="fa fa-calendar"></i>
@@ -74,21 +74,21 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Trạng thái đơn hàng: </div>
                               <div class="col-md-7 value">
-                                {{  Form::select($key, __('selector.default') + __('selector.orders.status'), old($key), [ 'class' => 'form-control form-filter input-sm' ]) }}
+                                {{  html()->select($key, __('selector.default') + __('selector.orders.status'), old($key))->attributes([ 'class' => 'form-control form-filter input-sm' ]) }}
                               </div>
                             </div>
                             @php $key = 'payment_id' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Phương thức thanh toán: </div>
                               <div class="col-md-7 value">
-                                {{  Form::select($key, __('selector.default') + __('selector.payment'), old($key), [ 'class' => 'form-control form-filter input-sm' ]) }}
+                                {{  html()->select($key, __('selector.default') + __('selector.payment'), old($key))->attributes([ 'class' => 'form-control form-filter input-sm' ]) }}
                               </div>
                             </div>
                             @php $key = 'note' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Ghi chú đơn hàng: </div>
                               <div class="col-md-7 value">
-                                {{  Form::textarea( $key, old($key), [ 'cols'=> 30, 'rows' => 3,'class' => 'form-control', 'placeholder' => 'Ghi chú đơn hàng']) }}
+                                {{  html()->textarea($key, old($key))->attributes([ 'cols'=> 30, 'rows' => 3,'class' => 'form-control', 'placeholder' => 'Ghi chú đơn hàng']) }}
                               </div>
                             </div>
                           </div>
@@ -106,28 +106,28 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Tên khách hàng: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: Nguyễn Minh Hiệp'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: Nguyễn Minh Hiệp'])}}
                               </div>
                             </div>
                             @php $key = 'order_customers.email' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Email: </div>
                               <div class="col-md-7 value">
-                                {{ Form::email(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: customer@gmail.com'])}}
+                                {{ html()->email(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: customer@gmail.com'])}}
                               </div>
                             </div>
                             @php $key = 'order_customers.phone' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Số điện thoại: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
                               </div>
                             </div>
                             @php $key = 'order_customers.address' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ: </div>
                               <div class="col-md-7 value">
-                                {{ Form::textarea(convert_input_name($key), old(convert_input_name($key)), ['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
           
@@ -156,7 +156,7 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Tên khách hàng: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: Nguyễn văn A'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: Nguyễn văn A'])}}
                                 
                               </div>
                             </div>
@@ -164,28 +164,28 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Email: </div>
                               <div class="col-md-7 value">
-                                {{ Form::email(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: email@gmail.com'])}}
+                                {{ html()->email(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: email@gmail.com'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.buyer_phone_1' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Số điện thoại: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.buyer_phone_2' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Số điện thoại2: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.buyer_address' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ: </div>
                               <div class="col-md-7 value">
-                                {{ Form::textarea(convert_input_name($key), old(convert_input_name($key)), ['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
           
@@ -203,42 +203,42 @@
                             <div class="row static-info">
                               <div class="col-md-5 name"> Tên khách hàng: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: Nguyễn văn A'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: Nguyễn văn A'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.receiver_email' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Email: </div>
                               <div class="col-md-7 value">
-                                {{ Form::email(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: email@gmail.com'])}}
+                                {{ html()->email(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: email@gmail.com'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.receiver_phone_1' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Số điện thoại: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.receiver_phone_2' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Số điện thoại 2: </div>
                               <div class="col-md-7 value">
-                                {{ Form::text(convert_input_name($key), old(convert_input_name($key)), ['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
+                                {{ html()->text(convert_input_name($key), old(convert_input_name($key)))->attributes(['class' => 'form-control input-sm', 'placeholder' => 'VD: 0167 5485 123'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.buyer_address1' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ: </div>
                               <div class="col-md-7 value">
-                                {{ Form::textarea(convert_input_name($key), old(convert_input_name($key)), ['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
                             @php $key = 'order_deliveries.receiver_address_2' @endphp
                             <div class="row static-info">
                               <div class="col-md-5 name"> Địa chỉ 2: </div>
                               <div class="col-md-7 value">
-                                {{ Form::textarea(convert_input_name($key), old(convert_input_name($key)), ['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
+                                {{ html()->textarea(convert_input_name($key), old(convert_input_name($key)))->attributes(['cols' => 30, 'rows' => 3, 'class' => 'form-control input-sm'])}}
                               </div>
                             </div>
           
@@ -360,7 +360,7 @@
                 </div>
             </div>
           </div>
-          {{ Form::close() }}
+          {{ html()->form()->close() }}
         </div>
       </div>
     </div>

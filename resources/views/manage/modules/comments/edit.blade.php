@@ -16,7 +16,7 @@
       </div>
       <h3 class="page-title"> {{__('static.manage.comments.edit')}}  </h3>
       <div class="row">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\CommentsController@update',$record->id], 'files' => false]) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\CommentsController@update',$record->id]))->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-title">
@@ -32,20 +32,20 @@
                   <label class="control-label">{{__('common.comments.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control', 'required' => 'required','placeholder' => __('common.comments.'.$key.'_placeholder') ]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control', 'required' => 'required','placeholder' => __('common.comments.'.$key.'_placeholder') ]) !!}
                 </div>
                 @php $key = 'email'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.comments.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::email($key, old($key), ['class' => 'form-control', 'required' => 'required','placeholder' => __('common.comments.'.$key.'_placeholder') ]) !!}
+                  {!! html()->email($key, old($key))->attributes(['class' => 'form-control', 'required' => 'required','placeholder' => __('common.comments.'.$key.'_placeholder') ]) !!}
                 </div>
                 @php $key = 'content'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.comments.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key) ,[
+                  {!! html()->textarea($key, old($key))->attributes([
                     'class' => 'tinymce_editor form-control',
                     'rows' => 9
                   ]) !!}
@@ -55,7 +55,7 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.comments.'.$key.'')}}
                   </label>
-                  {!! Form::url($key, old($key), ['class' => 'form-control','placeholder' => __('common.comments.'.$key.'_placeholder')]) !!}
+                  {!! html()->input('url', $key, old($key))->attributes(['class' => 'form-control','placeholder' => __('common.comments.'.$key.'_placeholder')]) !!}
                 </div>
               </div> <!-- End .form-body -->
             </div>
@@ -90,9 +90,9 @@
                   <div class="radio-list">
                     @foreach(__('selector.page_status') as $k => $val)
                       @if($k === $record->$key)
-                        <label class="radio-inline"> {!! Form::radio($key, $k, true) !!} {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!} {{$val }} </label>
                       @else
-                        <label class="radio-inline"> {!! Form::radio($key, $k) !!} {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!} {{$val }} </label>
                       @endif
                     @endforeach
                   </div>
@@ -105,7 +105,7 @@
             </div>
           </div>
         </div> <!-- End .col-md-3 -->
-        {!! Form::close() !!}
+        {!! html()->closeModelForm() !!}
       </div>
     </div>
   </div>

@@ -16,9 +16,9 @@ class ComposerServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $settings   = app(SettingRepository::class)->getSettings();
-        $categories = app(CategoryRepository::class)->getListCategoryMenu();
-        View::share(['settings' => $settings, 'categories' => $categories]);
+        View::composer(['frontend.*', 'manage.*', 'errors.*'], function ($view) {
+            $view->with($this->app->make('view.site-data'));
+        });
     }
 
     /**
@@ -28,6 +28,11 @@ class ComposerServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->scoped('view.site-data', function () {
+            return [
+                'settings' => app(SettingRepository::class)->getSettings(),
+                'categories' => app(CategoryRepository::class)->getListCategoryMenu(),
+            ];
+        });
     }
 }

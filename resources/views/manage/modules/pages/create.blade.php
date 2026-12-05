@@ -16,7 +16,7 @@
       </div>
       <h3 class="page-title"> {{__('static.sidebars.manage.pages.creates')}}  </h3>
       <div class="row">
-        {!! Form::open(['route' => 'manage.pages.store', 'files' => true]) !!}
+        {!! html()->form('POST', route('manage.pages.store'))->acceptsFiles()->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-title">
@@ -32,13 +32,13 @@
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control', 'required' => 'required','placeholder' => __('common.pages.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control', 'required' => 'required','placeholder' => __('common.pages.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
                   @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                 </div>
 
                 @php $key = 'page_slug'; @endphp
                 <div class="form-group">
-                  {!! Form::hidden($key, old($key), ['class' => 'form-control', 'readonly' => 'readonly', 'placeholder' => __('common.pages.'.$key.'_placeholder'), 'id' => 'slug']) !!}
+                  {!! html()->hidden($key, old($key))->attributes(['class' => 'form-control', 'readonly' => 'readonly', 'placeholder' => __('common.pages.'.$key.'_placeholder'), 'id' => 'slug']) !!}
                 </div>
 
                 @php $key = 'page_full'; @endphp
@@ -46,8 +46,7 @@
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::textarea($key, old($key) ,
-                  [
+                  {!! html()->textarea($key, old($key))->attributes([
                   'class' => 'tinymce_editor form-control',
                   'rows' => 9
                   ]) !!}
@@ -58,15 +57,14 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control','placeholder' => __('common.pages.'.$key.'_placeholder')]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control','placeholder' => __('common.pages.'.$key.'_placeholder')]) !!}
                 </div>
 
                 @php $key = 'page_intro'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key) ,
-                  [
+                  {!! html()->textarea($key, old($key))->attributes([
                   'class' => 'form-control',
                   'rows' => 3,
                   'placeholder' => __('common.pages.'.$key.'_placeholder')
@@ -97,9 +95,9 @@
                     <div class="radio-list">
                       @foreach(__('selector.page_status') as $k =>$val)
                         @if($k === 2)
-                          <label class="radio-inline"> {!! Form::radio($key, $k, true) !!}    {{$val }} </label>
+                          <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                         @else
-                          <label class="radio-inline"> {!! Form::radio($key, $k) !!}    {{$val }} </label>
+                          <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                         @endif
                       @endforeach
                     </div>
@@ -128,7 +126,7 @@
               @if(!empty(__('selector.format')))
                 <div class="radio-list">
                   @foreach(__('selector.format') as $k =>$val)
-                    <label> {{ Form::radio($key, $k, ($k == old($key, 'standard')) ? true : null) }}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
+                    <label> {{ html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? 'standard') === (string) $k) }}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
                   @endforeach
                 </div>
               @endif
@@ -153,7 +151,7 @@
           </div>
 
         </div> <!-- End .col-md-3 -->
-        {!! Form::close() !!}
+        {!! html()->form()->close() !!}
       </div>
     </div>
   </div>

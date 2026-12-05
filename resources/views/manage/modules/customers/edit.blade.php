@@ -17,7 +17,7 @@
       <h3 class="page-title"> Cập nhật khách hàng </h3>
       <div class="row">
         <div class="col-md-12">
-        {!! Form::model($user, ['method' => 'PATCH', 'action' => ['Manage\CustomersController@update',$user->id] , 'class'=> 'form-horizontal', 'files' => true]) !!}
+        {!! html()->modelForm($user, 'PATCH', action(...['Manage\CustomersController@update',$user->id]))->acceptsFiles()->attributes(['class' => 'form-horizontal'])->open() !!}
           <div class="portlet light portlet-fit portlet-form bordered">
             <div class="portlet-title">
               <div class="caption">
@@ -43,7 +43,7 @@
               </div>
             </div>
           </div>
-          {!! Form::close() !!}
+          {!! html()->closeModelForm() !!}
         </div>
       </div>
     </div>

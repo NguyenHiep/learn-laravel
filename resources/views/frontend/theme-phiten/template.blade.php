@@ -32,6 +32,9 @@
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('google.recaptcha_site_key') }}"></script>
     <script src='{{ asset('assets/js/recaptcha.js') }}'></script>
     @stack('scripts')
+    @hasSection('page-vue')
+      @yield('page-vue')
+    @else
     <script>
       var vm = new Vue({
         el: '#wrapper',
@@ -40,6 +43,7 @@
         },
       })
     </script>
+    @endif
 </div>
 </body>
 </html>

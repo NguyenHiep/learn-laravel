@@ -16,7 +16,7 @@
       </div>
       <h3 class="page-title"> {{__('static.manage.pages.edit')}}  </h3>
       <div class="row">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\PagesController@update',$record->id], 'files' => true]) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\PagesController@update',$record->id]))->acceptsFiles()->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-title">
@@ -32,20 +32,20 @@
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control', 'required' => 'required','placeholder' => __('common.pages.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control', 'required' => 'required','placeholder' => __('common.pages.'.$key.'_placeholder'), 'id' => 'title' ]) !!}
                 </div>
 
                 @php $key = 'page_slug'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}} : <a href="{{url($record->page_slug)}}" target="_blank"> {{url('/')}}<span class="change_slug">{{'/'.$record->page_slug}}</span></a>
-                    {{ Form::hidden($key,old($key), array('id' => 'slug')) }}
+                    {{ html()->hidden($key, old($key))->attributes(array('id' => 'slug')) }}
                   </label>
                 </div>
                 @php $key = 'page_full'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key) ,[
+                  {!! html()->textarea($key, old($key))->attributes([
                     'class' => 'tinymce_editor form-control',
                     'rows' => 9
                   ]) !!}
@@ -55,14 +55,14 @@
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control','placeholder' => __('common.pages.'.$key.'_placeholder')]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control','placeholder' => __('common.pages.'.$key.'_placeholder')]) !!}
                 </div>
 
                 @php $key = 'page_intro'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.pages.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key, old($key) ,[
+                  {!! html()->textarea($key, old($key))->attributes([
                     'class' => 'form-control',
                     'rows' => 3,
                     'placeholder' => __('common.pages.'.$key.'_placeholder')
@@ -93,9 +93,9 @@
                   <div class="radio-list">
                     @foreach(__('selector.page_status') as $k =>$val)
                       @if($k === 2)
-                        <label class="radio-inline"> {!! Form::radio($key, $k, true) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @else
-                        <label class="radio-inline"> {!! Form::radio($key, $k) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @endif
                     @endforeach
                   </div>
@@ -124,7 +124,7 @@
               @if(!empty(__('selector.format')))
                 <div class="radio-list">
                   @foreach(__('selector.format') as $k =>$val)
-                    <label> {{ Form::radio($key, $k, ($k == old($key, 'standard')) ? true : null) }}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
+                    <label> {{ html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? 'standard') === (string) $k) }}    {!! __('selector.icons.'.$k).'&nbsp;&nbsp;'.$val !!} </label>
                   @endforeach
                 </div>
               @endif
@@ -144,7 +144,7 @@
               <div class="clearfix margin-top-15" id="img_featured">
                 @if(!empty($record->{$key}))
                   <img src="{{Storage::url($record->media->name)}}" draggable="false" alt="" class="img-responsive">
-                  {{ Form::hidden($key, old($key, $record->{$key}),['id' => $key]) }}
+                  {{ html()->hidden($key, old($key, $record->{$key}))->attributes(['id' => $key]) }}
                 @else
                   <input type="hidden" name="{{$key}}" value="0" id="{{$key}}"/>
                 @endif
@@ -153,7 +153,7 @@
             </div>
           </div>
         </div> <!-- End .col-md-3 -->
-        {!! Form::close() !!}
+        {!! html()->closeModelForm() !!}
       </div>
     </div>
   </div>

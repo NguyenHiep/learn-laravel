@@ -90,7 +90,7 @@ class RegisterController extends FrontendController
         $data['password'] = bcrypt($data['password']);
         $data['username'] = $this->userName;
         if (isset($data['captcha'])) {
-            $data = array_except($data, 'captcha');
+            $data = \Illuminate\Support\Arr::except($data, 'captcha');
         }
         return app(CustomerRepository::class)->createCustomer($data);
     }

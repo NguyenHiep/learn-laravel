@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Mockery\Exception;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Arr;
 
 class ContactController extends Controller
 {
@@ -20,7 +21,7 @@ class ContactController extends Controller
         $inputs = $request->all();
         if ($request->method() === 'POST') {
             // Check CSRF
-            if (\Session::token() === array_get($inputs, '_token')) {
+            if (\Session::token() === Arr::get($inputs, '_token')) {
                 $this->validate($request,
                     [
                         'name'    => 'required|max:100',
@@ -31,9 +32,9 @@ class ContactController extends Controller
 
                 // Begin
                 try {
-                    $name = array_get($inputs, 'name');
-                    $email = array_get($inputs, 'email');
-                    $content = array_get($inputs, 'message');
+                    $name = Arr::get($inputs, 'name');
+                    $email = Arr::get($inputs, 'email');
+                    $content = Arr::get($inputs, 'message');
 
                     $title = 'Email liên hệ từ website http://www.esdesignweb.com/';
                     Mail::raw($content, function($message)use ($title, $email, $name)

@@ -17,7 +17,7 @@
       <h3 class="page-title"> {{__('static.manage.settings.settings.page_title')}}  </h3>
       <div class="row">
         <div class="col-md-12">
-        {!! Form::open(['route' => 'manage.settings.update', 'id' => 'form_sample_3', 'class'=> 'form-horizontal', 'files' => true]) !!}
+        {!! html()->form('POST', route('manage.settings.update'))->acceptsFiles()->attributes(['id' => 'form_sample_3', 'class' => 'form-horizontal'])->open() !!}
         <!-- BEGIN VALIDATION STATES-->
           <div class="portlet light portlet-fit portlet-form bordered">
             <div class="portlet-title">
@@ -43,7 +43,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder')]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -53,7 +53,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control', 'data-required' => '1','placeholder' =>  __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' =>  __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -63,7 +63,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -71,14 +71,14 @@
                     <div class="form-group">
                       <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key,isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       </div>
                     </div>
                     @php $key = 'company_fax'; @endphp
                     <div class="form-group">
                       <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       </div>
                     </div>
                     @php $key = 'company_copyright'; @endphp
@@ -87,7 +87,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -95,7 +95,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -103,7 +103,7 @@
                     <div class="form-group  @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -113,7 +113,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -121,7 +121,7 @@
                     <div class="form-group  @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -153,7 +153,7 @@
                                 echo (!empty($settings->{$key})) ? '<span class="fileinput-new"> Thay đổi ảnh </span>' : '<span class="fileinput-new"> Chọn hình ảnh </span>';
                               @endphp
                               <span class="fileinput-exists"> Ảnh khác </span>
-                              {{ Form::file($key) }}</span>
+                              {{ html()->file($key) }}</span>
 
                             <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> Gỡ bỏ </a>
                           </div>
@@ -173,7 +173,7 @@
                   <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                     <div class="col-md-9">
-                      {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                      {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                   </div>
@@ -181,7 +181,7 @@
                   <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                     <div class="col-md-9">
-                      {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                      {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                   </div>
@@ -189,7 +189,7 @@
                   <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                     <div class="col-md-9">
-                      {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                      {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                   </div>
@@ -197,7 +197,7 @@
                   <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                     <div class="col-md-9">
-                      {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                      {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                   </div>
@@ -205,7 +205,7 @@
                   <div class="form-group @if ($errors->has($key)) has-error  @endif">
                     <label class="control-label col-md-3">{{__('common.settings.settings.general.'.$key.'')}}</label>
                     <div class="col-md-9">
-                      {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
+                      {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.general.'.$key.'_placeholder') ]) !!}
                       @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                     </div>
                   </div>
@@ -217,7 +217,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.others.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -227,7 +227,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.others.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -240,7 +240,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.others.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -248,7 +248,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.others.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key,  isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -258,7 +258,7 @@
                     <div class="form-group @if ($errors->has($key)) has-error  @endif">
                       <label class="control-label col-md-3">{{__('common.settings.settings.others.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -266,7 +266,7 @@
                     <div class="form-group">
                       <label class="control-label col-md-3">{{__('common.settings.settings.others.'.$key.'')}}</label>
                       <div class="col-md-9">
-                        {!! Form::text($key, isset($settings->{$key}) ? $settings->{$key} : old($key), ['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
+                        {!! html()->text($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes(['class' => 'form-control','placeholder' => __('common.settings.settings.others.'.$key.'_placeholder') ]) !!}
                       </div>
                     </div>
                   </div>
@@ -283,8 +283,7 @@
                       </label>
                       <div class="col-md-10">
 
-                        {!! Form::textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key) ,
-                        [
+                        {!! html()->textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes([
                             'class' => 'tinymce_editor form-control',
                             'rows' => 6,
                             'data-error-container' => '#editor2_error'
@@ -299,8 +298,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-10">
-                        {!! Form::textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key) ,
-                        [
+                        {!! html()->textarea($key, isset($settings->{$key}) ? $settings->{$key} : old($key))->attributes([
                             'class' => 'tinymce_editor form-control',
                             'rows' => 6,
                             'data-error-container' => '#editor2_error'
@@ -322,7 +320,7 @@
               </div>
             </div>
           </div>
-          {!! Form::close() !!}
+          {!! html()->form()->close() !!}
         </div>
       </div>
     </div>

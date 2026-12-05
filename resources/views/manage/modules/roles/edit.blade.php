@@ -25,7 +25,7 @@
 
       <div class="row">
         <div class="col-md-12">
-        {!! Form::model($role, ['method' => 'PATCH', 'action' => ['Manage\RolesController@update', $role->id] , 'class'=> 'form-horizontal', 'files' => true]) !!}
+        {!! html()->modelForm($role, 'PATCH', action(...['Manage\RolesController@update', $role->id]))->acceptsFiles()->attributes(['class' => 'form-horizontal'])->open() !!}
 
         <!-- BEGIN VALIDATION STATES-->
           <div class="portlet light portlet-fit portlet-form bordered">
@@ -51,7 +51,7 @@
                         <span class="required"> * </span>
                       </label>
                       <div class="col-md-10">
-                        {!! Form::text($key, old($key,$role->{$key}), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.roles.'.$key.'_placeholder')]) !!}
+                        {!! html()->text($key, old($key,$role->{$key}))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.roles.'.$key.'_placeholder')]) !!}
                         @if ($errors->has($key)) <span class="help-block">{{$errors->first($key)}}</span>  @endif
                       </div>
                     </div>
@@ -62,7 +62,7 @@
                       </label>
                       <div class="col-md-10">
                         @foreach($permission as $value)
-                          <label class="col-md-3 mt-checkbox mt-checkbox-outline">{{ Form::checkbox('permission[]', $value->id, in_array($value->id, $rolePermissions) ? true : false) }}{{ $value->name }}</label>
+                          <label class="col-md-3 mt-checkbox mt-checkbox-outline">{{ html()->checkbox('permission[]', false, $value->id)->checked(session()->hasOldInput() ? in_array((string) $value->id, array_map('strval', (array) old('permission', [])), true) : (in_array($value->id, $rolePermissions) ? true : false)) }}{{ $value->name }}</label>
                         @endforeach
                       </div>
                     </div>
@@ -80,7 +80,7 @@
             </div>
             <!-- END VALIDATION STATES-->
           </div>
-          {!! Form::close() !!}
+          {!! html()->closeModelForm() !!}
         </div>
       </div>
     </div>

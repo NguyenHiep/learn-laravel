@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Database\Seeders\PermissionsTableSeeder;
 
 class DatabaseSeeder extends Seeder
 {

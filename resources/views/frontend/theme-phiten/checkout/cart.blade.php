@@ -117,12 +117,12 @@
         </main>
     </div>
 @endsection
-@push('scripts')
+@section('page-vue')
     <script>
       const MAX_NUMBER = 10
       const MIN_NUMBER = 1
 
-      new Vue({
+      var vm = new Vue({
         el: '#wrapper',
         data: {
           quantity: 1,
@@ -155,4 +155,4 @@
         }
       })
     </script>
-@endpush
+@endsection

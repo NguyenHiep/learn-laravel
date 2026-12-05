@@ -20,7 +20,7 @@
       </div>
       <h3 class="page-title"> {{__('static.sidebars.manage.posts.tags')}}  </h3>
       <div class="row">
-        {!! Form::model($record, ['method' => 'PATCH', 'action' => ['Manage\Posts\TagsController@update',$record->id] , 'files' => true]) !!}
+        {!! html()->modelForm($record, 'PATCH', action(...['Manage\Posts\TagsController@update',$record->id]))->acceptsFiles()->open() !!}
         <div class="col-md-9">
           <div class="portlet light bordered">
             <div class="portlet-title">
@@ -36,19 +36,19 @@
                   <label class="control-label">{{__('common.posts.tags.'.$key.'')}}
                     <span class="required"> * </span>
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control','placeholder' => __('common.posts.tags.'.$key.'_placeholder')]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control','placeholder' => __('common.posts.tags.'.$key.'_placeholder')]) !!}
                 </div>
                 @php $key = 'slug'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.tags.'.$key.'')}}
                   </label>
-                  {!! Form::text($key, old($key), ['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.posts.tags.'.$key.'_placeholder')]) !!}
+                  {!! html()->text($key, old($key))->attributes(['class' => 'form-control', 'data-required' => '1','placeholder' => __('common.posts.tags.'.$key.'_placeholder')]) !!}
                 </div>
                 @php $key = 'description'; @endphp
                 <div class="form-group">
                   <label class="control-label">{{__('common.posts.tags.'.$key.'')}}
                   </label>
-                  {!! Form::textarea($key,old($key, $record->{$key}),[
+                  {!! html()->textarea($key, old($key, $record->{$key}))->attributes([
                   'class' => 'tinymce_editor form-control',
                   'rows' => 6
                   ]) !!}
@@ -72,9 +72,9 @@
                   <div class="radio-list">
                     @foreach(__('selector.post_status') as $k =>$val)
                       @if($k === config('define.STATUS_DISABLE'))
-                        <label class="radio-inline"> {!! Form::radio($key, $k, true) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (true ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @else
-                        <label class="radio-inline"> {!! Form::radio($key, $k) !!}    {{$val }} </label>
+                        <label class="radio-inline"> {!! html()->radio($key, false, $k)->checked((string) (html()->value($key) ?? (false ? $k : null)) === (string) $k) !!}    {{$val }} </label>
                       @endif
                     @endforeach
                   </div>
@@ -87,7 +87,7 @@
             </div>
           </div>
         </div>
-        {!! Form::close() !!}
+        {!! html()->closeModelForm() !!}
       </div>
     </div>
     <!-- END CONTENT BODY -->
