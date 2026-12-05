@@ -17,7 +17,7 @@
                             <label class="">Số lượng:</label>
                             <span>@{{ product.item_cart_quantity }}</span>
                         </div>
-                        <div class="price">@{{ product.actual_price | formatPrice }}</div>
+                        <div class="price">@{{ formatPrice(product.actual_price) }}</div>
                     </div>
                 </div>
             </li>

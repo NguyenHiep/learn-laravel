@@ -2,7 +2,8 @@
 
 Laravel **13.x** storefront and administration learning project, upgraded from
 Laravel 6. The lockfile currently installs **13.45.0**. Runtime: PHP **8.4.1+**,
-MySQL **8.4**; frontend tooling: Node **24**. Existing Blade/Vue 2 screens remain.
+MySQL **8.4**; frontend: **Vite 8**, **Vue 3** and SCSS, built with Node **24**
+(host Node 22.12+ also works).
 
 See [upgrade.md](upgrade.md) for changed files, compatibility findings, QA evidence,
 and production caveats.
@@ -27,16 +28,22 @@ docker compose up -d --wait db mailpit
 
 docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' \
   < database/sql/learn_laravel13_dev.sql
+# Vietnamese provinces and wards (34 Tỉnh/Thành phố -> 3,321 Phường/Xã, structure from 07/2025)
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' \
+  < database/sql/geography_vn_v1.sql
 
 docker compose run --rm app php artisan migrate --force
 ln -s ../storage/app/public public/storage
 docker compose run --rm --no-deps app sh -c 'mkdir -p storage/framework/cache/data && chown -R www-data:www-data storage bootstrap/cache && chmod -R ug+rwX storage bootstrap/cache'
+docker compose --profile tools run --rm assets sh -c 'npm ci && npm run build'
 docker compose up -d --wait app web
 ```
 
 `.env.example` sets `COMPOSE_PROJECT_NAME=learn-laravel13`, app port 8080, MySQL
 host port 3307 and Mailpit port 8025. Change project name/ports for independent
 copies. All published ports bind only to localhost.
+The `assets` step builds the Vite bundle into `public/build`; Blade pages fail
+with a missing Vite manifest error until it has run (see Frontend assets).
 MySQL also has a dedicated Docker network for host port publishing; the backend
 network remains internal.
 The permissions command makes Laravel's writable directories available to
@@ -92,7 +99,12 @@ available. Old user accounts are anonymized and disabled.
 
 `database/sql/learn_laravel13_dev.sql` preserves 59 catalog products and 13 posts,
 with sanitized contact data, demo geography, one synthetic invoice order, and
-local placeholder media. Original uploads were not supplied; placeholder images
+local placeholder media. `database/sql/geography_vn_v1.sql` then replaces the demo
+geography with the official post-07/2025 Vietnamese divisions (34 provinces and
+3,321 wards/communes, source: provinces.open-api.vn). It is idempotent, rewrites only
+the `locations`, `provinces` and their translation tables, and clears customer
+`city_id`/`district_id` values that no longer match. Checkout and the customer
+profile show the two levels as **Tỉnh/Thành phố** and **Phường/Xã**. Original uploads were not supplied; placeholder images
 are intentional. SMTP secrets, customer records, and historical transactions
 are not carried into the fixture.
 
@@ -189,28 +201,59 @@ orders and uploaded files in the **development** database/storage. External
 fonts, analytics and reCAPTCHA are isolated during tests; live integrations are
 not certified.
 
-## Optional frontend build
+## Frontend assets (Vite)
 
-Checked-in bundles let the app start without a frontend build. To deliberately
-rebuild them using Node 24 in Docker:
+CSS, SCSS, jQuery and Vue are bundled by [Vite](https://laravel.com/docs/vite)
+through `laravel-vite-plugin`. Blade layouts load them with `@vite(...)`:
+
+| Entry | Used by |
+| --- | --- |
+| `resources/sass/storefront.scss`, `resources/js/storefront.js` | Storefront layout (`frontend/theme-phiten/template.blade.php`) |
+| `resources/sass/admin.scss`, `resources/js/admin.js` | Admin layout (`manage/blocks/header.blade.php`) |
+| `resources/sass/admin-login.scss`, `resources/js/admin-login.js` | Admin login page |
+
+Legacy theme plugins are imported with the `?classic` suffix, so they still run as
+classic browser scripts in their original order. The storefront uses npm jQuery 3;
+the admin keeps the jQuery 1.11 bundled with the Metronic theme, which its plugins
+require. The storefront Vue 3 app is mounted by `StorefrontApp.mount(...)`. Pages
+that need their own data pass it to that call in a `<script type="module">` block.
+
+A production build writes `public/build` (git-ignored). Laravel serves the built
+files whenever `public/hot` is absent:
 
 ```bash
-docker compose --profile tools run --rm assets sh -c 'npm ci && npm run production'
+# Host (Node 22.12+)
+npm ci
+npm run build
+
+# or inside Docker (Node 24)
+docker compose --profile tools run --rm assets sh -c 'npm ci && npm run build'
 ```
 
-This overwrites generated files under `public/assets/`; preserve local asset
-changes first. A clean Node 24 install/build was verified in an isolated copy.
-Legacy npm/vendored dependencies remain: npm audit reported **129 advisories**
-(including 3 critical), and Vue 2 is end-of-life. Do not treat build success as
-security clearance or apply an unreviewed `npm audit fix --force`.
+Run the dev server with hot module replacement on `http://localhost:5173`. Keep
+using the app at http://localhost:8080:
+
+```bash
+npm run dev
+# or
+docker compose --profile tools up assets
+```
+
+The dev server creates `public/hot`; it removes it on a clean exit. If pages try
+to load assets from :5173 while no server is running, delete `public/hot`. Run
+`npm run build` before Playwright or production-like checks. `npm audit` reports
+zero vulnerabilities. During install, npm may warn that install scripts for
+`@parcel/watcher` and `fsevents` are not covered by `allowScripts`. Both are
+optional dependencies that ship prebuilt binaries, and the build does not need
+those scripts.
 
 ## Production boundaries
 
 The Compose stack is **local development infrastructure**, not a production
 deployment specification. `docker build --target production -t learn-laravel:13 .`
 builds a non-root PHP-FPM image without development dependencies, with
-`APP_ENV=production` and `APP_DEBUG=false`. It uses the existing compiled assets;
-it does not automatically rebuild them.
+`APP_ENV=production` and `APP_DEBUG=false`. Its `assets-build` stage runs
+`npm ci && npm run build` and copies `public/build` into the image.
 
 Production still requires reviewed secrets, TLS/nginx, persistent writable
 storage, the public storage link, backups, worker supervision and deployment

@@ -26,8 +26,8 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ asset('assets/js/jquery-ui.js') }}"></script>
-    <script>
+    <script src="{{ asset('assets/js/jquery-ui.js') }}" defer></script>
+    <script type="module">
       function updateQueryStringParameter(uri, key, value) {
         var re = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
         var separator = uri.indexOf('?') !== -1 ? "&" : "?";

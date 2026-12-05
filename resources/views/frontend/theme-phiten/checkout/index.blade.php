@@ -81,14 +81,16 @@
 @endsection
 
 @section('page-vue')
-    <script>
+    <script type="module">
       const STEP_REGISTER = 'register';
       const STEP_CONFIRM = 'confirm';
       const ORDER_URL = '@php echo route('checkout.save') @endphp';
       const STATE_URL = '@php echo route('checkout.state') @endphp';
-      var vm = new Vue({
-        el: '#wrapper',
-        data: {
+      StorefrontApp.mount({
+        data: () => ({
+          // Exposed to the template: Vue 3 templates cannot read script-level constants.
+          STEP_REGISTER,
+          STEP_CONFIRM,
           locations: @json($locations),
           provinces: @json($provinces),
           shipping_provinces: @json($provinces),
@@ -106,7 +108,7 @@
           },
           step_process: STEP_REGISTER,
           checkout: false
-        },
+        }),
         created () {
           this.getListItemCart()
           @if(!empty($customer))

@@ -130,5 +130,5 @@
 
 @section('scripts')
  @parent
- <script src="{{ asset('/manages/assets/js/medias/medias.js')}}" type="text/javascript"></script>
+ <script defer src="{{ asset('/manages/assets/js/medias/medias.js')}}" type="text/javascript"></script>
 @stop

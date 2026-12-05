@@ -1,6 +1,6 @@
 <div class="minicart">
     <div class="total">
-        Thành tiền: <span>@{{ totalPrice | formatPrice }} </span> <span></span>
+        Thành tiền: <span>@{{ formatPrice(totalPrice) }} </span> <span></span>
     </div>
     <h4 class="title-cart">Giỏ hàng của tôi</h4>
     <ul class="list-mini-product">
@@ -15,7 +15,7 @@
                     <div class="col-7">
                         <a :href="itemCart.url" class="title">@{{ itemCart.name }}</a>
                         <div class="number">Số lượng: @{{ itemCart.item_cart_quantity }}</div>
-                        <div class="price">@{{ itemCart.item_cart_sum | formatPrice }}</div>
+                        <div class="price">@{{ formatPrice(itemCart.item_cart_sum) }}</div>
                     </div>
                 </div>
             </li>

@@ -3,7 +3,7 @@
     <div class="widget-content cart-total cart-summary">
         <div class="item item-amount">
             <span class="desc">Thành tiền</span>
-            <span class="price-wrapper"><span class="price">@{{ totalPrice | formatPrice }}</span></span>
+            <span class="price-wrapper"><span class="price">@{{ formatPrice(totalPrice) }}</span></span>
         </div>
 
         <div class="item shipping_price">
@@ -43,7 +43,7 @@
 
         <div class="item final-total total">
             <span class="desc"> Tổng cộng</span>
-            <span id="total-amount"><span class="price">@{{ totalPrice | formatPrice }}</span></span>
+            <span id="total-amount"><span class="price">@{{ formatPrice(totalPrice) }}</span></span>
         </div>
         <div id="stripe-payment" class="item" style="display: none">
             <div id="card-element"></div>

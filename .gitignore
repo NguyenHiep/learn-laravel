@@ -17,3 +17,5 @@ _ide_helper_models.php
 /test-results
 /storage/*.key
 /storage/framework/testing
+/public/build
+/public/hot

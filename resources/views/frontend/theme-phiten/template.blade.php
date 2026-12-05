@@ -9,7 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" type="image/x-icon"/>
     <link href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,600,700&display=swap&subset=vietnamese" rel="stylesheet"/>
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/app.css') }}"/>
+    <script>@includeIf('frontend.theme-phiten.appresources')</script>
+    @vite(['resources/sass/storefront.scss', 'resources/js/storefront.js'])
     @stack('styles')
 </head>
 
@@ -26,24 +27,15 @@
             @includeIf('frontend.theme-phiten._modules.login-register')
         @endif
     @endguest
-    <script>@includeIf('frontend.theme-phiten.appresources')</script>
-    <script src="{{ asset('assets/js/app.js') }}"></script>
-    @includeIf('frontend.theme-phiten.components.alert')
-    <script src="https://www.google.com/recaptcha/api.js?render={{ config('google.recaptcha_site_key') }}"></script>
-    <script src='{{ asset('assets/js/recaptcha.js') }}'></script>
-    @stack('scripts')
-    @hasSection('page-vue')
-      @yield('page-vue')
-    @else
-    <script>
-      var vm = new Vue({
-        el: '#wrapper',
-        created () {
-          this.getListItemCart()
-        },
-      })
-    </script>
-    @endif
 </div>
+@includeIf('frontend.theme-phiten.components.alert')
+<script src="https://www.google.com/recaptcha/api.js?render={{ config('google.recaptcha_site_key') }}" defer></script>
+<script src="{{ asset('assets/js/recaptcha.js') }}" defer></script>
+@stack('scripts')
+@hasSection('page-vue')
+    @yield('page-vue')
+@else
+    <script type="module">StorefrontApp.mount()</script>
+@endif
 </body>
 </html>

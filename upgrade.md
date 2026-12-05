@@ -36,7 +36,8 @@ verified backup. Encoding preserves formatted HTML; it does not sanitize it.
 | Files | Implemented change |
 | --- | --- |
 | `composer.json`, `composer.lock` | Resolved and locked the Laravel 13-compatible dependency graph. Removed obsolete helpers, Collective, Fideloper, the abandoned PDF wrapper and redundant standalone Prettus validation; Prettus 4 supplies that validator namespace. |
-| `package.json`, `package-lock.json` | Added Playwright and `test:e2e`; retained the legacy UI/build dependencies rather than silently replacing Bootstrap/Vue. |
+| `package.json`, `package-lock.json`, `webpack.mix.js`, `gulpfile.js` | Replaced the vulnerable legacy Gulp/Mix dependency tree; the frontend is now built by Vite (see *Vite and Vue 3 frontend migration*). |
+| `public/assets/{css,js,manage,fonts}` | Removed the generated Mix bundles and copies; Vite emits fingerprinted files to the git-ignored `public/build`. Static images and plugin scripts still referenced by views remain. |
 | `Dockerfile`, `compose.yaml`, `.dockerignore`, `docker/nginx/default.conf`, `docker/php/development.ini` | PHP 8.4-FPM, nginx, MySQL 8.4, Mailpit, Node 24 tools and optional queue worker; separate non-root, no-dev production PHP target. Local ports only. |
 | `.env.example`, `.gitignore` | Reproducible local defaults, debug/mail/session settings, Compose project name, and exclusions for generated QA reports, test storage and private OAuth keys. The generated local `.env` remains ignored. |
 | `app/Http/Kernel.php`, `app/Http/Middleware/{TrustProxies,VerifyCsrfToken}.php`, `app/Exceptions/Handler.php` | Updated framework middleware/classes, proxy headers and Throwable signatures; permission denial uses HTTP 403. |
@@ -65,6 +66,60 @@ The asset build was run against an isolated copy, not over those edits. No commi
 push or branch switch was performed. On case-insensitive filesystems, record the
 README case-only rename when preparing a future commit.
 
+### Vite and Vue 3 frontend migration
+
+Following the [Laravel Vite guide](https://laravel.com/docs/vite), the
+Mix/concatenation build was replaced with Vite 8 and `laravel-vite-plugin`. The
+storefront moved from Vue 2 to Vue 3.
+
+| Files | Change |
+| --- | --- |
+| `vite.config.mjs` | Three Laravel entries (storefront, admin, admin login), `@theme`/`@manage` aliases, Vue esm-bundler build, Docker dev-server/HMR env and Lightning CSS error recovery for legacy IE CSS hacks. `.mjs` keeps the package CommonJS for Playwright. |
+| `scripts/vite-classic-scripts.mjs`, `resources/js/shared/{run-classic-script,jquery-global}.js` | `import 'x.js?classic'` runs a legacy plugin as a classic global script in the original bundle order. A leading `'use strict'` is stripped because it was inert inside the old concatenated bundle. |
+| `resources/js/{storefront,admin,admin-login}.js`, `resources/js/admin/*`, `resources/js/storefront/*` | ES-module entries; the Vue 3 app/mixin (`StorefrontApp.mount`), `formatPrice` (replaces the Vue 2 filter), the vee-validate compatible validation layer, toastr setup and tinymce config. |
+| `resources/sass/{storefront,admin,admin-login}.scss` | CSS entries matching the former bundles; Vite rebases and fingerprints `url()` assets. |
+| `resources/views/frontend/theme-phiten/**` | `@vite` in the layout; page Vue blocks became `<script type="module">StorefrontApp.mount({...})`, with `data` as a function and `| formatPrice` replaced by `formatPrice()`. Local plugin scripts are `defer`, and inline scripts that depend on them are `type="module"`, so document order is preserved. The flash alert uses `@json`. |
+| `resources/views/manage/**` | `@vite` in the admin header and login page; plugin scripts `defer`; inline dependent scripts are `type="module"`; tinymce is initialized from the module config. Flash and validation messages are escaped with `e()`. |
+| `resources/views/manage/modules/orders/export_invoice_pdf.blade.php` | mPDF links the Metronic CSS files directly; the removed bundle is no longer used. |
+| `public/manages/assets/layouts/layout/css/{custom.min,themes/darkblue}.css` | Fixed image URLs that only resolved through the removed `/assets/manage/img` copy (sidebar toggler, ajax loader). |
+| `Dockerfile`, `compose.yaml`, `.gitignore`, `.dockerignore` | The `assets-build` stage builds `public/build` into the production image; the Compose `assets` service runs the dev server on `127.0.0.1:5173` (exec'd so `public/hot` is cleaned up); `public/build` and `public/hot` are ignored. |
+| `tests/e2e/migration.spec.js` | The admin test also fails on page errors or same-origin 404s and asserts the admin jQuery version. |
+| `resources/assets/**`, `scripts/build-assets.cjs` | Removed the unused Mix sources and the interim concatenation builder. |
+
+Decisions and limits:
+
+- **jQuery:** the storefront keeps npm jQuery 3, as the old storefront bundle
+  did. The admin keeps Metronic's jQuery **1.11.3**, as the old admin bundle did.
+  Loading jQuery 3 there broke Metronic (`e.indexOf is not a function`,
+  `getClientRects`).
+- **Pre-existing reference:** the `owl.video.play.png` reference in the Owl
+  carousel CSS was already broken and is left for runtime resolution.
+- **Run the build first:** `public/build` must exist (`npm run build`) before
+  pages render; otherwise Laravel raises a missing Vite manifest error.
+- **npm warnings:** the `allowScripts` warnings for `@parcel/watcher` and
+  `fsevents` are informational. Both are optional, prebuilt dependencies.
+- **Validation:** the Playwright suite passed 12/12 (desktop and mobile). A
+  manual sweep of the storefront and of all admin list/create/edit pages, plus
+  media and the filemanager, found no page errors and no local 404s. Vue
+  validation, cart, checkout and price formatting were checked interactively.
+
+### Vietnamese geography for checkout
+
+The checkout province select only offered a synthetic "Demo City", so a real
+Tỉnh could not be chosen. This was a data gap, not a framework regression. The
+legacy patch SQL creates empty geography tables.
+
+| File | Change |
+| --- | --- |
+| `database/sql/geography_vn_v1.sql` | New idempotent import containing 34 provinces (`locations`) and 3,321 wards/communes (`provinces`) with `vi`/`en` translations. It uses the 07/2025 two-level structure from `https://provinces.open-api.vn/api/v2/?depth=2`. Row `id` and `code` are the official codes, and `provinces.location_id` is the province code. Ward slugs append the code because 8 commune pairs differ only by tone marks. The import clears customer city/ward values that no longer match. |
+| `app/Repositories/{Location,Province}RepositoryEloquent.php` | Provinces are ordered by official code and wards by name. |
+| `resources/views/frontend/theme-phiten/checkout/_includes/{_shipping-buyer,_shipping-receiver,confirm}.blade.php`, `customers/profile.blade.php` | Labels changed from Bang/Tỉnh and Quận/huyện to Tỉnh/Thành phố and Phường/Xã. |
+| `database/seeds/DevQaSeeder.php` | Demo geography is inserted only when `locations` is empty, so it no longer overwrites Hà Nội (code 1). |
+| `tests/e2e/migration.spec.js` | Checkout asserts 34 provinces, loads the wards for Hà Nội and checks the confirmation names. The route stub now allows the Vite dev-server origin from `public/hot`. Product tests wait for Vue to mount, so the suite also passes while `npm run dev` is running. |
+
+Known limitation (pre-existing): orders store only the free-text address, and the
+selected province/ward is not persisted on `deliveries`.
+
 ### SQL import and compatibility
 
 `database/sql/learn_laravel13_dev.sql` contains current schema **and migration
@@ -77,7 +132,8 @@ user rows are retained in anonymized form, with only the development administrat
 active; there are **zero customers**, 65 permissions and one synthetic invoice
 order. Personal contacts, prior transactions, SMTP secrets and stale tokens are
 removed. Demo city/district records and local images make checkout and rendering
-testable without original uploads.
+testable without original uploads. Import `geography_vn_v1.sql` afterwards to
+replace the demo geography with real Vietnamese provinces and wards.
 
 All **42 Eloquent models** across `app/Entities` and `app/Model` were compared
 against the imported schema: every declared fillable field has a database
@@ -128,8 +184,9 @@ The retained test commands and results are reproducible from README instructions
 - Standalone SQL imported successfully into a new disposable database; migrations
   reported `Nothing to migrate`, and counts were 59 products, 13 posts, zero
   customers and one order. The verification database was removed afterward.
-- Clean `npm ci` plus production asset build pass under Node 24 in a disposable
-  container with the source mounted read-only.
+- Clean `npm ci` plus `npm run build` (Vite) pass under Node 24 in the Compose
+  `assets` container and on host Node 26. The Vite dev server and HMR work on
+  the host and in Compose, and `public/hot` is removed on stop.
 - The non-root production image builds and boots without development dependencies:
   Laravel 13.45.0, environment `production`, `debug=false`, Debugbar absent.
 - The database health endpoint responds `{"status":"ok"}`. Mailpit captures actual
@@ -137,14 +194,11 @@ The retained test commands and results are reproducible from README instructions
 
 ### Remaining release gates and limitations
 
-The legacy npm tree still reports **129 advisories: 8 low, 78 moderate, 40 high and
-3 critical**. Vue 2 is EOL and separately vendored browser libraries are not
-remediated by changing npm versions alone. A deliberate frontend/toolchain
-security upgrade remains required before production approval.
-
-The two pre-existing `.cs` input typos in `webpack.mix.js` remain; a successful
-concatenation build does not certify every optional plugin stylesheet. The
-checked-in compiled assets have not been regenerated as part of this work.
+The npm dependency graph passes `npm audit` with **zero reported
+vulnerabilities**. The storefront now runs Vue 3 and npm jQuery 3 under Vite.
+This does not certify separately vendored libraries. The legacy Bootstrap 3,
+Metronic theme and jQuery plugins, including the admin's jQuery 1.11.3, remain
+release gates for a browser-library inventory.
 
 External reCAPTCHA, analytics, fonts, social login, live payment/shipping services
 and populated Passport client/token flows are not certified. No customer QA
@@ -444,7 +498,7 @@ Update this register with actual paths and reasons as each stage is approved.
 | Files / group | Planned action |
 | --- | --- |
 | `composer.json`, `composer.lock` | Reconcile baseline lock, then stage constraints, PSR-4 factory/seeder autoloading, scripts, and stable dependency policy. |
-| `package.json`, `package-lock.json`, `webpack.mix.js`, `gulpfile.js` | Establish authoritative npm lock and Node version; add QA/build checks; fix CSS input paths; retire unused Gulp path. Vite config only if separately selected. |
+| `package.json`, `package-lock.json`, `scripts/build-assets.cjs`, `webpack.mix.js`, `gulpfile.js` | Replace vulnerable legacy build dependencies with a Node built-in asset pipeline; use locked maintained Axios, jQuery and Lodash browser bundles. Vue migration remains separate. |
 | Bootstrap, middleware, providers, auth, exceptions, configuration listed above | Apply framework/package API changes while retaining contracts. |
 | Affected controllers/repositories/models/transformers and Blade views listed above | Adapt helpers, forms, data types, and integrations only where required. |
 | `database/sql/db_patch_002.sql` | Correct comment for historical/local use; document that replay is destructive. Deployment uses reviewed forward migrations instead. |

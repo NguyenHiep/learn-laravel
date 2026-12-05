@@ -94,7 +94,7 @@
                                         </div>
                                         <div class="item form-group">
                                             <label class="title">
-                                                Bang/Tỉnh*
+                                                Tỉnh/Thành phố*
                                             </label>
                                             <span class="text">
                                                 <select v-model="city_id" @change="changeState()" name="city_id" id="city_id" class="form-control input">
@@ -105,7 +105,7 @@
                                         </div>
                                         <div class="item form-group">
                                             <label class="title">
-                                                Quận/huyện*
+                                                Phường/Xã*
                                             </label>
                                             <span class="text">
                                                 <select v-model="district_id" name="district_id" id="district_id" class="form-control input">
@@ -179,16 +179,15 @@
     </main>
 @endsection
 @section('page-vue')
-    <script>
+    <script type="module">
       const STATE_URL = '@php echo route('checkout.state') @endphp';
-      var vm = new Vue({
-        el: '#wrapper',
-        data: {
+      StorefrontApp.mount({
+        data: () => ({
           locations: @json($locations),
           provinces: @json($provinces),
           city_id: '{{ $customer->city_id ?? '' }}',
           district_id: '{{ $customer->district_id ?? '' }}',
-        },
+        }),
         created () {
           this.getListItemCart()
         },

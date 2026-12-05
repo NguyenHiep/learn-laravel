@@ -1,4 +1,10 @@
+const fs = require('node:fs')
+const path = require('node:path')
 const { test, expect } = require('@playwright/test')
+
+// When `npm run dev` is running, Laravel serves assets from the Vite dev server in public/hot.
+const hotFile = path.join(__dirname, '../../public/hot')
+const viteDevOrigin = fs.existsSync(hotFile) ? new URL(fs.readFileSync(hotFile, 'utf8').trim()).origin : null
 
 const email = 'devqa.admin@example.test'
 const password = 'DevQA-Laravel13!'
@@ -23,7 +29,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   // External fonts, analytics and reCAPTCHA are not part of offline migration QA.
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
-    return url.origin === new URL(baseURL).origin
+    return url.origin === new URL(baseURL).origin || url.origin === viteDevOrigin
       ? route.continue()
       : route.fulfill({ status: 204, body: '' })
   })
@@ -57,8 +63,16 @@ test('storefront pages, images and responsive layout', async ({ page }, testInfo
   expect(errors).toEqual([])
 })
 
-test('administrator login, DataTables and converted edit forms', async ({ page }) => {
+test('administrator login, DataTables and converted edit forms', async ({ page, baseURL }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('response', response => {
+    if (new URL(response.url()).origin === new URL(baseURL).origin && response.status() === 404) {
+      errors.push(`404 ${response.url()}`)
+    }
+  })
   await login(page)
+  await expect.poll(() => page.evaluate(() => window.jQuery && jQuery.fn.jquery)).toBe('1.11.3')
   const data = page.waitForResponse(response =>
     response.url().includes('/manage/products?') && response.request().headers()['x-requested-with'] === 'XMLHttpRequest')
   await page.goto('/manage/products')
@@ -73,6 +87,7 @@ test('administrator login, DataTables and converted edit forms', async ({ page }
   await expect(form).toHaveAttribute('enctype', 'multipart/form-data')
   await page.goto('/manage/roles/1/edit')
   await expect(page.locator('input[name="permission[]"]:checked')).toHaveCount(65)
+  expect(errors).toEqual([])
 })
 
 test('category create, image upload, edit and delete', async ({ page }, testInfo) => {
@@ -114,6 +129,7 @@ test('cart notifications render product names as text', async ({ page }) => {
   }))
   await page.goto('/san-pham')
   await page.locator('.mainproduct .divtext a.title').first().click()
+  await expect(page.locator('#wrapper')).not.toHaveAttribute('v-cloak')
   await page.locator('button.add-to-cart').click()
   const notification = page.locator('#toast-container .toast-message')
   await expect(notification).toHaveText(message)
@@ -124,6 +140,7 @@ test('cart notifications render product names as text', async ({ page }) => {
 test('guest cart and checkout produce a confirmation', async ({ page }) => {
   await page.goto('/san-pham')
   await page.locator('.mainproduct .divtext a.title').first().click()
+  await expect(page.locator('#wrapper')).not.toHaveAttribute('v-cloak')
   const added = page.waitForResponse(response => response.url().includes('/checkout/addtocart'))
   await page.locator('button.add-to-cart').click()
   expect((await (await added).json()).data.quantity).toBe(1)
@@ -139,11 +156,16 @@ test('guest cart and checkout produce a confirmation', async ({ page }) => {
   await billing.locator('input[type=text]').nth(1).fill('123 Demo Street')
   const provinces = page.waitForResponse(response =>
     response.request().method() === 'POST' && response.url().includes('state'))
-  await billing.locator('select').first().selectOption('1')
+  // database/sql/geography_vn_v1.sql: 34 provinces (code 1 = Hà Nội) -> wards (code 4 = Phường Ba Đình)
+  await expect(billing.locator('select').first().locator('option')).toHaveCount(35)
+  await billing.locator('select').first().selectOption({ label: 'Thành phố Hà Nội' })
   await provinces
-  await billing.locator('select').nth(1).selectOption('1')
+  await expect(billing.locator('select').nth(1).locator('option', { hasText: 'Phường Ba Đình' })).toHaveCount(1)
+  await billing.locator('select').nth(1).selectOption('4')
   await expect(billing.locator('input[type=text]').first()).toHaveValue('Playwright Demo Buyer')
   await page.locator('button.next-step[type=submit]:visible').click()
+  await expect(page.locator('.text_billing_district')).toHaveText('Phường Ba Đình')
+  await expect(page.locator('.text_billing_state')).toHaveText('Thành phố Hà Nội')
   const ordered = page.waitForResponse(response =>
     new URL(response.url()).pathname === '/dat-hang' && response.request().method() === 'POST')
   await page.locator('button.btn-checkout:visible').click()
